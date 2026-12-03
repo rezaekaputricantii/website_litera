@@ -1,0 +1,3807 @@
+<!DOCTYPE html>
+
+<html lang="id">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LITERA Hub - Digital Library &amp; Book Hub Makassar, Gowa, Maros</title>
+
+    <link id="landing-dynamic-favicon" rel="icon" href="../foto/logo.jpeg">
+
+
+
+    <!-- Meta SEO Utama -->
+
+    <meta name="description" content="LITERA Hub adalah platform digital library, marketplace buku bekas berkualitas, dan layanan titip jual buku akademik khusus mahasiswa di Makassar, Gowa, dan Maros.">
+
+    <meta name="keywords" content="LITERA Hub, buku bekas Makassar, marketplace buku kuliah, titip jual buku bekas, literasi mahasiswa, buku akademik murah, Gowa, Maros">
+
+    <meta name="author" content="LITERA Digital Library &amp; Hub">
+
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+
+    <meta name="theme-color" content="#701D28">
+
+    <meta name="geo.region" content="ID-SN">
+
+    <meta name="geo.placename" content="Makassar, Sulawesi Selatan">
+
+
+
+    <!-- Open Graph & Twitter Card -->
+
+    <meta property="og:type" content="website">
+
+    <meta property="og:site_name" content="LITERA Hub">
+
+    <meta property="og:title" content="LITERA Hub - Digital Library &amp; Book Hub Makassar, Gowa, Maros">
+
+    <meta property="og:description" content="Platform digital library dan marketplace buku bekas berkualitas dengan grading fisik transparan dan ongkir hemat untuk mahasiswa Makassar, Gowa, dan Maros.">
+
+    <meta property="og:url" content="https://websitelitera.vercel.app/Landing%20Pages/index.html">
+
+    <meta property="og:image" content="https://websitelitera.vercel.app/foto/logo.jpeg">
+
+    <meta property="og:locale" content="id_ID">
+
+
+
+    <meta name="twitter:card" content="summary_large_image">
+
+    <meta name="twitter:title" content="LITERA Hub - Digital Library &amp; Book Hub">
+
+    <meta name="twitter:description" content="Hemat kuliah dengan beli buku bekas berkualitas &amp; layanan titip jual buku terpercaya di Makassar, Gowa, dan Maros.">
+
+    <meta name="twitter:image" content="https://websitelitera.vercel.app/foto/logo.jpeg">
+
+
+
+    <!-- Canonical & Alternate Hreflang -->
+
+    <link rel="canonical" href="https://websitelitera.vercel.app/Landing%20Pages/index.html">
+
+    <link rel="alternate" hreflang="id" href="https://websitelitera.vercel.app/Landing%20Pages/index.html">
+
+    <link rel="alternate" hreflang="x-default" href="https://websitelitera.vercel.app/Landing%20Pages/index.html">
+
+
+
+    <!-- Link CSS -->
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="halamanpages.css">
+
+    <link rel="stylesheet" href="../Katalog/katalog.css">
+
+
+
+    <!-- FontAwesome Icons & Google Fonts -->
+
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script src="../theme.js"></script>
+
+
+
+    <!-- Schema JSON-LD Structured Data -->
+
+    <script id="litera-landing-jsonld" type="application/ld+json">
+
+    {
+
+      "@context": "https://schema.org",
+
+      "@graph": [
+
+        {
+
+          "@type": "Organization",
+
+          "@id": "https://websitelitera.vercel.app/#organization",
+
+          "name": "LITERA Hub",
+
+          "alternateName": "LITERA Digital Library & Hub",
+
+          "url": "https://websitelitera.vercel.app/Landing%20Pages/index.html",
+
+          "logo": "https://websitelitera.vercel.app/foto/logo.jpeg",
+
+          "description": "Platform digital library, marketplace buku bekas berkualitas, dan layanan konsinyasi titip jual buku mahasiswa di Makassar, Gowa, dan Maros.",
+
+          "areaServed": [
+
+            { "@type": "City", "name": "Makassar" },
+
+            { "@type": "AdministrativeArea", "name": "Gowa" },
+
+            { "@type": "AdministrativeArea", "name": "Maros" }
+
+          ],
+
+          "address": {
+
+            "@type": "PostalAddress",
+
+            "addressLocality": "Makassar",
+
+            "addressRegion": "Sulawesi Selatan",
+
+            "addressCountry": "ID"
+
+          }
+
+        },
+
+        {
+
+          "@type": "WebSite",
+
+          "@id": "https://websitelitera.vercel.app/#website",
+
+          "url": "https://websitelitera.vercel.app/Landing%20Pages/index.html",
+
+          "name": "LITERA Hub - Digital Library & Book Hub",
+
+          "publisher": {
+
+            "@id": "https://websitelitera.vercel.app/#organization"
+
+          },
+
+          "inLanguage": "id-ID"
+
+        }
+
+      ]
+
+    }
+
+    </script>
+
+    <script>
+
+        (function initLiteraEndpoints() {
+
+            const host = String(window.location.hostname || '').toLowerCase();
+
+            const isLocal = !host || host === '127.0.0.1' || host === 'localhost';
+
+            window.LITERA_BACKEND_API = isLocal ? 'http://127.0.0.1:3000/api' : '/api';
+
+            window.LITERA_SUPABASE = {
+
+                url: 'https://ygtbxmhslohgofwwksjt.supabase.co',
+
+                anonKey: 'sb_publishable_ayyZ90SPYFKdWuuliWMr9g_GxUOxA9t'
+
+            };
+
+        })();
+
+    </script>
+
+
+
+    <style>
+
+        /* Modifikasi Tambahan Integrasi Guest & Modal */
+
+        .auth-nav-buttons {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 0.75rem;
+
+        }
+
+        .btn-guest-login {
+
+            padding: 0.5rem 1rem;
+
+            font-size: 0.875rem;
+
+            font-weight: 600;
+
+            color: var(--litera-dark, #1e293b);
+
+            text-decoration: none;
+
+            border-radius: 6px;
+
+            transition: all 0.2s;
+
+        }
+
+        .btn-guest-login:hover {
+
+            background-color: var(--litera-surface, #f1f5f9);
+
+        }
+
+        .btn-guest-register {
+
+            padding: 0.5rem 1.25rem;
+
+            font-size: 0.875rem;
+
+            font-weight: 600;
+
+            color: #ffffff !important;
+
+            background-color: var(--litera-red, #2563eb);
+
+            border-radius: 6px;
+
+            text-decoration: none;
+
+            transition: all 0.2s;
+
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+
+        }
+
+        .btn-guest-register:hover {
+
+            opacity: 0.9;
+
+        }
+
+
+
+        /* Tampilan Buku Sold Out (Sama dengan Katalog) */
+
+        .product-card.is-sold-out .product-img-wrapper img {
+
+            filter: grayscale(100%) brightness(0.75);
+
+        }
+
+        .badge-sold-out {
+
+            position: absolute;
+
+            top: 50%;
+
+            left: 50%;
+
+            transform: translate(-50%, -50%);
+
+            background-color: #991b1b;
+
+            color: #ffffff;
+
+            font-weight: 800;
+
+            font-size: 0.82rem;
+
+            letter-spacing: 0.08em;
+
+            padding: 0.45rem 1.15rem;
+
+            border: 1.5px solid rgba(255, 255, 255, 0.85);
+
+            border-radius: 6px;
+
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+
+            z-index: 5;
+
+            pointer-events: none;
+
+            text-transform: uppercase;
+
+            white-space: nowrap;
+
+        }
+
+        .btn-sold-out {
+
+            width: 100%;
+
+            padding: 0.6rem 0.75rem;
+
+            background-color: #e2e8f0;
+
+            color: #64748b;
+
+            border: 1px solid #cbd5e1;
+
+            border-radius: 0.5rem;
+
+            font-size: 0.78rem;
+
+            font-weight: 700;
+
+            cursor: not-allowed;
+
+        }
+
+
+
+        /* Modal Pop-up Auth Prompt for Guest */
+
+        .modal-overlay {
+
+            position: fixed;
+
+            top: 0;
+
+            left: 0;
+
+            width: 100%;
+
+            height: 100%;
+
+            background: rgba(0, 0, 0, 0.55);
+
+            backdrop-filter: blur(4px);
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            z-index: 9999;
+
+            opacity: 0;
+
+            pointer-events: none;
+
+            transition: opacity 0.25s ease;
+
+            padding: 1rem;
+
+        }
+
+        .modal-overlay.active {
+
+            opacity: 1;
+
+            pointer-events: auto;
+
+        }
+
+        .modal-card {
+
+            background: #ffffff;
+
+            padding: 2rem;
+
+            border-radius: 12px;
+
+            max-width: 400px;
+
+            width: 90%;
+
+            text-align: center;
+
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15);
+
+        }
+
+        .modal-icon {
+
+            font-size: 2.5rem;
+
+            color: var(--litera-red, #2563eb);
+
+            margin-bottom: 1rem;
+
+        }
+
+        .modal-title {
+
+            font-size: 1.25rem;
+
+            font-weight: 700;
+
+            margin-bottom: 0.5rem;
+
+            color: var(--litera-black, #0f172a);
+
+        }
+
+        .modal-desc {
+
+            font-size: 0.875rem;
+
+            color: var(--litera-gray, #64748b);
+
+            margin-bottom: 1.5rem;
+
+            line-height: 1.5;
+
+        }
+
+        .modal-actions {
+
+            display: flex;
+
+            gap: 0.75rem;
+
+        }
+
+        .btn-modal-cancel {
+
+            flex: 1;
+
+            padding: 0.625rem;
+
+            border: 1px solid #cbd5e1;
+
+            background: transparent;
+
+            border-radius: 6px;
+
+            cursor: pointer;
+
+            font-weight: 600;
+
+        }
+
+        .btn-modal-login {
+
+            flex: 1;
+
+            padding: 0.625rem;
+
+            background: var(--litera-red, #2563eb);
+
+            color: #fff;
+
+            border: none;
+
+            border-radius: 6px;
+
+            cursor: pointer;
+
+            font-weight: 600;
+
+            text-decoration: none;
+
+        }
+
+
+
+        /* Halaman Penuh Pembaca Artikel (Full New Page View) */
+
+        .article-fullpage-section {
+
+            padding: 2.5rem 0 4rem;
+
+            min-height: 75vh;
+
+        }
+
+        .article-fullpage-wrapper {
+
+            max-width: 860px;
+
+            margin: 0 auto;
+
+        }
+
+        .article-fullpage-topbar {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 1.5rem;
+
+            gap: 1rem;
+
+            flex-wrap: wrap;
+
+        }
+
+        .btn-back-article {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 0.55rem;
+
+            padding: 0.6rem 1.15rem;
+
+            border-radius: 12px;
+
+            border: 1px solid rgba(112, 29, 40, 0.2);
+
+            background: #ffffff;
+
+            color: #701D28;
+
+            font-weight: 700;
+
+            font-size: 0.875rem;
+
+            cursor: pointer;
+
+            transition: all 0.25s ease;
+
+        }
+
+        .btn-back-article:hover {
+
+            background: #701D28;
+
+            color: #ffffff;
+
+            transform: translateX(-3px);
+
+        }
+
+        .article-fullpage-card {
+
+            background: #ffffff;
+
+            border: 1px solid #e2e8f0;
+
+            border-radius: 24px;
+
+            padding: 2.5rem;
+
+            box-shadow: 0 20px 45px -15px rgba(15, 23, 42, 0.1);
+
+        }
+
+        .article-fullpage-cover {
+
+            width: 100%;
+
+            height: 400px;
+
+            object-fit: cover;
+
+            border-radius: 18px;
+
+            margin-bottom: 1.75rem;
+
+        }
+
+        .article-fullpage-meta {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            flex-wrap: wrap;
+
+            gap: 0.75rem;
+
+            font-size: 0.85rem;
+
+            color: #64748b;
+
+            margin-bottom: 1.5rem;
+
+            padding: 0.5rem 1rem;
+
+            border-radius: 12px;
+
+        }
+
+        .article-fullpage-body {
+
+            font-size: 1.05rem;
+
+            line-height: 1.9;
+
+            color: #1e293b;
+
+            white-space: pre-line;
+
+            padding-top: 1.5rem;
+
+            border-top: 1px solid #e2e8f0;
+
+        }
+
+        .related-articles-box {
+
+            margin-top: 3rem;
+
+            padding-top: 2rem;
+
+            border-top: 1px dashed rgba(148, 163, 184, 0.35);
+
+        }
+
+
+
+        .product-img-wrapper img {
+
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: cover;
+
+            object-position: center;
+
+        }
+
+        .pdp-img-box img {
+
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: contain;
+
+            background-color: #f8f9fa;
+
+        }
+
+        .pdp-desc {
+
+            max-height: none !important;
+
+            overflow-y: visible !important;
+
+            white-space: pre-line;
+
+            line-height: 1.6;
+
+        }
+
+
+
+        /* PAKET & PROMO DINAMIS */
+
+        .promotions-dynamic-wrap {
+
+            display: grid;
+
+            gap: 1rem;
+
+            margin-bottom: 2rem;
+
+        }
+
+        .promotions-dynamic-wrap.is-multi {
+
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+
+        }
+
+        .promo-banner-card {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            gap: 1.25rem;
+
+            background: #ffffff;
+
+            color: #0f172a;
+
+            padding: 1.4rem 1.5rem;
+
+            border-radius: 1rem;
+
+            border: 1px solid rgba(112, 29, 40, 0.16);
+
+            box-shadow: 0 14px 32px -10px rgba(112, 29, 40, 0.1);
+
+            flex-wrap: wrap;
+
+        }
+
+        .promo-banner-card .bundle-title {
+
+            color: #0f172a;
+
+            margin: 0 0 0.25rem 0;
+
+        }
+
+        .promo-banner-card .bundle-sub {
+
+            color: #475569;
+
+            margin: 0;
+
+        }
+
+        .promo-banner-card .price-old {
+
+            color: #64748b;
+
+        }
+
+        .promo-banner-card .price-new {
+
+            color: #701D28;
+
+        }
+
+        body.dark-mode .promo-banner-card,
+
+        html.dark-mode .promo-banner-card {
+
+            background: #131c31 !important;
+
+            color: #f1f5f9 !important;
+
+            border: 1px solid #26334d !important;
+
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35) !important;
+
+        }
+
+        body.dark-mode .promo-banner-card .bundle-title,
+
+        html.dark-mode .promo-banner-card .bundle-title {
+
+            color: #f8fafc !important;
+
+        }
+
+        body.dark-mode .promo-banner-card .bundle-sub,
+
+        html.dark-mode .promo-banner-card .bundle-sub {
+
+            color: #cbd5e1 !important;
+
+        }
+
+        body.dark-mode .promo-banner-card .price-old,
+
+        html.dark-mode .promo-banner-card .price-old {
+
+            color: #94a3b8 !important;
+
+        }
+
+        body.dark-mode .promo-banner-card .price-new,
+
+        html.dark-mode .promo-banner-card .price-new {
+
+            color: #ffffff !important;
+
+        }
+
+        body.dark-mode .promo-banner-card .btn-dark,
+
+        body.dark-mode .promo-banner-card button,
+
+        body.dark-mode .promo-banner-card a.btn-dark,
+
+        html.dark-mode .promo-banner-card .btn-dark,
+
+        html.dark-mode .promo-banner-card button,
+
+        html.dark-mode .promo-banner-card a.btn-dark {
+
+            background: #b91c1c !important;
+
+            color: #ffffff !important;
+
+            border: 1px solid #ef4444 !important;
+
+        }
+
+        .promo-banner-left {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 1rem;
+
+            flex: 1;
+
+            min-width: 220px;
+
+        }
+
+        .promo-banner-thumb {
+
+            width: 78px;
+
+            height: 78px;
+
+            object-fit: cover;
+
+            border-radius: 0.75rem;
+
+            border: 1px solid #e2e8f0;
+
+            flex-shrink: 0;
+
+        }
+
+        .promo-banner-pricing {
+
+            text-align: right;
+
+            flex-shrink: 0;
+
+        }
+
+        @media (max-width: 640px) {
+
+            .promo-banner-pricing {
+
+                width: 100%;
+
+                text-align: left;
+
+                display: flex;
+
+                justify-content: space-between;
+
+                align-items: center;
+
+                padding-top: 0.75rem;
+
+                border-top: 1px dashed #e2e8f0;
+
+            }
+
+        }
+
+
+
+        /* SEKSI MITRA & KERJA SAMA */
+
+        .partners-section {
+
+            padding: 4rem 0;
+
+            background: #f8fafc;
+
+            border-top: 1px solid #e2e8f0;
+
+        }
+
+        .partners-section .section-title { text-align: center; margin-bottom: 2rem; }
+
+        .partners-section .section-title h2 { color: #701D28; }
+
+        .partners-grid {
+
+            display: grid;
+
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+
+            gap: 1.25rem;
+
+            align-items: stretch;
+
+        }
+
+        .partner-card {
+
+            min-height: 185px;
+
+            padding: 1.5rem 1.25rem;
+
+            background: #fff;
+
+            border: 1px solid #e2e8f0;
+
+            border-radius: 16px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+
+            justify-content: center;
+
+            text-align: center;
+
+            gap: .8rem;
+
+            box-shadow: 0 8px 24px rgba(15,23,42,.045);
+
+            transition: transform .2s ease, box-shadow .2s ease;
+
+            text-decoration: none;
+
+            color: #1e293b;
+
+        }
+
+        .partner-card:hover {
+
+            transform: translateY(-4px);
+
+            box-shadow: 0 14px 30px rgba(15,23,42,.09);
+
+        }
+
+        .partner-logo-wrap {
+
+            width: 100%;
+
+            height: 76px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+        }
+
+        .partner-logo {
+
+            max-width: 150px;
+
+            max-height: 72px;
+
+            object-fit: contain;
+
+        }
+
+        .partner-logo-fallback {
+
+            width: 64px;
+
+            height: 64px;
+
+            border-radius: 16px;
+
+            display: grid;
+
+            place-items: center;
+
+            background: #f1e7e8;
+
+            color: #701D28;
+
+            font-size: 1.6rem;
+
+        }
+
+        .partner-name { font-size: 1rem; font-weight: 800; line-height: 1.35; }
+
+        .partner-type {
+
+            color: #701D28;
+
+            background: #f8eeee;
+
+            border-radius: 999px;
+
+            padding: .3rem .7rem;
+
+            font-size: .72rem;
+
+            font-weight: 700;
+
+        }
+
+        .partners-empty {
+
+            grid-column: 1 / -1;
+
+            text-align: center;
+
+            color: #64748b;
+
+            padding: 1.5rem;
+
+            background: #fff;
+
+            border: 1px dashed #cbd5e1;
+
+            border-radius: 14px;
+
+        }
+
+        @media (max-width: 600px) {
+
+            .partners-section { padding: 3rem 0; }
+
+            .partners-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+
+            .partner-card { min-height: 160px; padding: 1rem .7rem; }
+
+            .partner-name { font-size: .9rem; }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+
+    <!-- NAVBAR MAIN -->
+
+    <header>
+
+        <div class="nav-container">
+
+            <div class="brand" onclick="closeArticleFullPage('katalog-section')" style="cursor: pointer;">
+
+                <img id="nav-logo-img" src="../foto/logo.jpeg" alt="Logo LITERA Hub" onerror="this.src='https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=100&auto=format&fit=crop&q=80'">
+
+                <div class="brand-text">
+
+                    <span id="nav-org-name" style="font-size: 1.25rem; font-weight: 800; display: block; line-height: 1.1;">LITERA</span>
+
+                    <span id="nav-tagline">Digital Library &amp; Hub</span>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Global Search Bar -->
+
+            <div class="search-container" style="flex: 1; max-width: 380px; margin: 0 1rem;">
+
+                <div class="search-wrapper" style="position: relative; display: flex; align-items: center;">
+
+                    <span class="search-icon" style="position: absolute; left: 12px; color: #94a3b8;"><i class="fa-solid fa-magnifying-glass"></i></span>
+
+                    <input type="text" id="global-search" oninput="handleSearch(this.value)" placeholder="Cari judul buku, penulis, jurusan..." aria-label="Cari judul buku, penulis, atau kategori" class="search-input" style="width: 100%; padding-left: 36px; padding-right: 12px; height: 38px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.875rem;">
+
+                </div>
+
+            </div>
+
+
+
+            <nav class="nav-links" aria-label="Navigasi Utama">
+
+                <a href="#katalog-section" onclick="closeArticleFullPage('katalog-section')">Katalog</a>
+
+                <a href="#artikel" onclick="closeArticleFullPage('artikel')">Artikel</a>
+
+                <a href="#tentang-kami" onclick="closeArticleFullPage('tentang-kami')">Tentang Kami</a>
+
+                <button type="button" onclick="toggleLiteraTheme()" class="litera-theme-toggle" title="Ganti Tema Gelap / Terang" aria-label="Ganti Tema Gelap atau Terang">
+
+                    <i class="fa-solid fa-moon"></i>
+
+                </button>
+
+                <button type="button" onclick="promptGuestLogin('Keranjang Belanja')" aria-label="Buka Keranjang Belanja" class="icon-btn" style="background: none; border: none; cursor: pointer; font-size: 1.1rem; color: #334155; position: relative;">
+
+                    <i class="fa-solid fa-cart-shopping"></i>
+
+                    <span id="cart-badge" class="badge" style="position: absolute; top: -6px; right: -8px; background: #2563eb; color: #fff; border-radius: 50%; padding: 2px 6px; font-size: 0.7rem;">0</span>
+
+                </button>
+
+                <div class="auth-nav-buttons">
+
+                    <a href="../login/index.html" class="btn-guest-login"><i class="fa-solid fa-right-to-bracket"></i> Masuk</a>
+
+                    <a href="../regist/index.html" class="btn-guest-register">Daftar</a>
+
+                </div>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- KONTEN UTAMA LANDING PAGE -->
+
+    <div id="landing-main-content">
+
+        <!-- HERO SLIDER SECTION (DINAMIS DARI SUPABASE hero_slides) -->
+
+        <section class="hero-slider-wrapper" aria-label="Sorotan Utama LITERA Hub">
+
+            <div class="hero-slider" id="heroSlider">
+
+                <div class="slide">
+
+                    <div class="hero-content">
+
+                        <h1>Pusat Literasi &amp; <span>Titip Jual Buku</span> Mahasiswa</h1>
+
+                        <p>Platform digital terpadu untuk mencari referensi akademik dan memutar kembali buku bekas berkualitas di wilayah Makassar, Gowa, dan Maros.</p>
+
+                        <div class="hero-btns">
+
+                            <a href="#katalog-section" class="btn-primary"><i class="fa-solid fa-rocket"></i> Jelajahi Katalog</a>
+
+                        </div>
+
+                    </div>
+
+                    <div class="hero-image">
+
+                        <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=600&auto=format&fit=crop&q=80" alt="Koleksi buku literasi dan referensi mahasiswa di LITERA Hub">
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="slide">
+
+                    <div class="hero-content">
+
+                        <h2>Barter &amp; Jual Buku <span>Mudah dan Aman</span></h2>
+
+                        <p>Sistem verifikasi Quality Control (QC) fisik memastikan kondisi buku bekas perkuliahan tetap layak baca bagi pembeli berikutnya.</p>
+
+                        <div class="hero-btns">
+
+                            <a href="javascript:void(0)" onclick="promptGuestLogin('Titip Jual Buku')" class="btn-primary"><i class="fa-solid fa-hand-holding-hand"></i> Ajukan Titip Jual</a>
+
+                        </div>
+
+                    </div>
+
+                    <div class="hero-image">
+
+                        <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?w=600&auto=format&fit=crop&q=80" alt="Sirkulasi dan titip jual buku bekas perkuliahan">
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="slide">
+
+                    <div class="hero-content">
+
+                        <h2>Akses Ribuan <span>Artikel Akademik</span> Gratis</h2>
+
+                        <p>Dapatkan referensi penulisan tesis, jurnal ilmiah, dan panduan metode riset data terkini untuk mahasiswa.</p>
+
+                        <div class="hero-btns">
+
+                            <a href="#artikel" class="btn-primary"><i class="fa-solid fa-book-open"></i> Baca Artikel</a>
+
+                        </div>
+
+                    </div>
+
+                    <div class="hero-image">
+
+                        <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=600&auto=format&fit=crop&q=80" alt="Panduan riset akademik dan artikel literasi mahasiswa">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="slider-dots" id="heroSliderDots">
+
+                <span class="dot active" onclick="goToSlide(0)"></span>
+
+                <span class="dot" onclick="goToSlide(1)"></span>
+
+                <span class="dot" onclick="goToSlide(2)"></span>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- MAIN KATALOG SECTION -->
+
+        <main class="container" id="katalog-section" style="padding-top: 2rem; padding-bottom: 2rem;">
+
+            <nav class="sub-nav" aria-label="Filter Kategori Katalog" style="background: #ffffff; border-bottom: 1px solid #e2e8f0; padding: 0.5rem 0; margin-bottom: 1.5rem;">
+
+                <div class="container sub-nav-content" style="display: flex; gap: 0.75rem; overflow-x: auto;">
+
+                    <button type="button" onclick="filterCatNav('All', event)" id="nav-cat-all" class="nav-item active">Semua Koleksi</button>
+
+                    <button type="button" onclick="filterCatNav('Fiksi', event)" id="nav-cat-fiksi" class="nav-item">Novel &amp; Fiksi</button>
+
+                    <button type="button" onclick="filterCatNav('Filsafat', event)" id="nav-cat-filsafat" class="nav-item">Filsafat &amp; Self-Improvement</button>
+
+                    <button type="button" onclick="filterCatNav('Agama', event)" id="nav-cat-agama" class="nav-item">Agama &amp; Studi Islam</button>
+
+                    <button type="button" onclick="filterCatNav('Bisnis', event)" id="nav-cat-bisnis" class="nav-item">Bisnis &amp; Manajemen</button>
+
+                </div>
+
+            </nav>
+
+
+
+            <!-- PAGE 1: HOME KATALOG GRID -->
+
+            <div id="page-home">
+
+                <!-- PAKET & PROMO DINAMIS DARI SUPABASE (promotions) -->
+
+                <div id="promotions-dynamic-container" class="promotions-dynamic-wrap">
+
+                    <div class="promo-banner-card bundle-card" style="display: flex; justify-content: space-between; align-items: center; padding: 1.5rem; border-radius: 1rem;">
+
+                        <div>
+
+                            <span class="badge-bundle" style="background: #f1f5f9; color: #701D28; font-size: 0.625rem; font-weight: 800; padding: 0.25rem 0.5rem; border-radius: 0.25rem; display: inline-block; margin-bottom: 0.5rem;">PAKET BUNDLING HEMAT</span>
+
+                            <h2 class="bundle-title" style="font-size: 1.125rem; font-weight: 800; margin-bottom: 0.25rem;">Paket Cerdas Bisnis Digital (3 Buku Akademik &amp; Filsafat)</h2>
+
+                            <p class="bundle-sub" style="font-size: 0.75rem;">Dapatkan Filsafat Sains, Risalah Kebangkitan, &amp; Filosofi Teras sekaligus!</p>
+
+                        </div>
+
+                        <div class="bundle-pricing" style="text-align: right;">
+
+                            <div>
+
+                                <span class="price-old" style="font-size: 0.75rem; text-decoration: line-through;">Rp 150.000</span>
+
+                                <span class="price-new" style="font-size: 1.125rem; font-weight: 800; display: block;">Rp 120.000</span>
+
+                            </div>
+
+                            <button type="button" onclick="promptGuestLogin('Pembelian Paket Bundling')" class="btn-dark" style="margin-top: 0.5rem; background: #111; color: #fff; border: none; padding: 0.5rem 1rem; border-radius: 0.5rem; font-size: 0.75rem; font-weight: 700; cursor: pointer;">Beli Paket</button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <div id="product-grid" class="product-grid"></div>
+
+            </div>
+
+
+
+            <!-- PAGE 2: PRODUCT DETAIL -->
+
+            <div id="page-pdp" class="hidden pdp-container" style="max-width: 900px; margin: 0 auto;">
+
+                <button type="button" onclick="navigate('home')" class="btn-back" style="margin-bottom: 1.5rem; border: none; background: transparent; cursor: pointer; color: #701D28; font-weight: 700; display: flex; align-items: center; gap: 0.5rem;">
+
+                    <i class="fa-solid fa-arrow-left"></i> <span>Kembali ke Landing Page</span>
+
+                </button>
+
+
+
+                <div class="pdp-card" style="background: #fff; border: 1px solid #e2e8f0; border-radius: 1rem; padding: 2rem; display: grid; grid-template-columns: 1fr 1.2fr; gap: 2rem;">
+
+                    <div class="pdp-gallery">
+
+                        <div class="pdp-img-box" style="position: relative; width: 100%; height: 400px; background-color: #f8f9fa; border-radius: 0.75rem; overflow: hidden;">
+
+                            <img id="pdp-img" src="" alt="Sampul detail buku LITERA" style="width: 100%; height: 100%; object-fit: contain;">
+
+                            <span id="pdp-sold-badge" class="badge-sold-out" style="display: none;">SOLD OUT</span>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="pdp-details" style="display: flex; flex-direction: column; gap: 1.5rem;">
+
+                        <div>
+
+                            <div class="pdp-tags" style="display: flex; gap: 0.5rem; margin-bottom: 0.5rem;">
+
+                                <span id="pdp-category" class="badge-tag" style="background: rgba(0,0,0,0.1); padding: 0.25rem 0.75rem; border-radius: 1rem; font-size: 0.6875rem; font-weight: 700;">Kategori</span>
+
+                                <span id="pdp-grade" class="badge-grade" style="background: #fff; color: #701D28; border: 1px solid #701D28; padding: 0.25rem 0.5rem; border-radius: 0.25rem; font-size: 0.625rem; font-weight: 800;">Grade A</span>
+
+                                <span id="pdp-stock-badge" class="badge-tag" style="background: #dcfce7; color: #166534; padding: 0.25rem 0.75rem; border-radius: 1rem; font-size: 0.6875rem; font-weight: 700;">Tersedia</span>
+
+                            </div>
+
+                            <h2 id="pdp-title" class="pdp-title" style="font-size: 1.5rem; font-weight: 800; line-height: 1.3;">Judul Buku</h2>
+
+                            <p id="pdp-author" class="pdp-author" style="font-size: 0.875rem; color: #64748b; margin-top: 0.25rem;">Penulis</p>
+
+                            <div id="pdp-rating" style="color: #f59e0b; margin-top: 0.5rem; font-size: 0.875rem;">
+
+                                <i class="fa-solid fa-star"></i>
+
+                                <i class="fa-solid fa-star"></i>
+
+                                <i class="fa-solid fa-star"></i>
+
+                                <i class="fa-solid fa-star"></i>
+
+                                <i class="fa-solid fa-star-half-stroke"></i>
+
+                                <span style="color: #1e293b; margin-left: 0.5rem; font-weight: 600;">4.8 / 5.0 (Ulasan Terverifikasi)</span>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <div class="pdp-price-box" style="background-color: #f8f9fa; padding: 1rem; border-radius: 0.75rem;">
+
+                            <span id="pdp-price" class="pdp-price" style="font-size: 1.5rem; font-weight: 800; color: #701D28;">Rp 0</span>
+
+                        </div>
+
+
+
+                        <div>
+
+                            <h3 class="pdp-section-title" style="font-size: 0.875rem; font-weight: 700; margin-bottom: 0.5rem;">Deskripsi &amp; Catatan Fisik</h3>
+
+                            <p id="pdp-desc" class="pdp-desc" style="font-size: 0.8125rem; color: #1e293b; line-height: 1.6; white-space: pre-line;">Deskripsi buku...</p>
+
+                        </div>
+
+
+
+                        <div style="padding-top: 1rem; border-top: 1px solid #e2e8f0;">
+
+                            <button type="button" id="pdp-add-btn" onclick="promptGuestLogin('Tambah ke Keranjang')" class="btn-primary" style="width: 100%; justify-content: center; padding: 0.75rem; font-size: 0.875rem; background: #701D28; color: #fff; border: none; border-radius: 0.5rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 0.5rem;">
+
+                                <i class="fa-solid fa-cart-plus"></i> <span>Tambah ke Keranjang</span>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </main>
+
+
+
+        <!-- SEKSI ARTIKEL AKADEMIK (DINAMIS DARI DATABASE SUPABASE / BACKEND) -->
+
+        <section class="articles-section" id="artikel">
+
+            <div class="container">
+
+                <div class="section-title">
+
+                    <h2>Artikel &amp; Publikasi Pilihan</h2>
+
+                    <p>Wawasan seputar budaya membaca, inspirasi literasi, dan kisah inspiratif dunia buku.</p>
+
+                </div>
+
+
+
+                <div class="articles-grid" id="articles-grid">
+
+                    <p style="grid-column: 1 / -1; text-align: center; color: #64748b; padding: 2rem;">Memuat artikel literasi terbaru...</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- SEKSI TENTANG KAMI -->
+
+        <section class="about-section" id="tentang-kami">
+
+            <div class="container">
+
+                <div class="section-title">
+
+                    <h2>Tentang LITERA Hub</h2>
+
+                    <p>Platform perpustakaan digital dan hub sirkulasi buku terpercaya untuk mendukung ekosistem akademik mahasiswa.</p>
+
+                </div>
+
+
+
+                <div class="about-hero-card">
+
+                    <h3>Menghubungkan Pembaca, Memutar Ekosistem Literasi</h3>
+
+                    <p>
+
+                        <strong>LITERA Hub</strong> hadir sebagai solusi marketplace dan <em>consignment</em> (titip jual) buku bekas berkualitas maupun buku baru. Kami memfasilitasi mahasiswa di wilayah Makassar, Maros dan Gowa untuk memutar kembali buku perkuliahan, referensi riset, serta karya literatur yang berharga dengan verifikasi Quality Control (QC) fisik secara mendalam.
+
+                    </p>
+
+                </div>
+
+
+
+                <div class="about-features-landscape">
+
+                    <div class="about-card">
+
+                        <div class="card-icon"><i class="fa-solid fa-square-check"></i></div>
+
+                        <h3>Standar Kualitas Ketat</h3>
+
+                        <p>Penilaian fisik transparan untuk menjamin buku bebas dari kerusakan parah atau halaman hilang.</p>
+
+                    </div>
+
+                    <div class="about-card">
+
+                        <div class="card-icon"><i class="fa-solid fa-arrows-rotate"></i></div>
+
+                        <h3>Sirkulasi Buku Berkelanjutan</h3>
+
+                        <p>Mendukung gerakan ramah lingkungan dengan memanfaatkan kembali buku kuliah agar bermanfaat bagi generasi penerus.</p>
+
+                    </div>
+
+                    <div class="about-card">
+
+                        <div class="card-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+
+                        <h3>Dukungan Akses Akademik</h3>
+
+                        <p>Menyediakan repositori artikel, jurnal, dan panduan metodologi riset data secara gratis untuk menunjang studi.</p>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="about-stats-bar">
+
+                    <div class="stat-item-box">
+
+                        <p style="font-size: 1.5rem; font-weight: 800; margin: 0;">100%</p>
+
+                        <p>Verifikasi QC Fisik</p>
+
+                    </div>
+
+                    <div class="stat-divider"></div>
+
+                    <div class="stat-item-box">
+
+                        <p style="font-size: 1.5rem; font-weight: 800; margin: 0;">Aman</p>
+
+                        <p>Sistem Titip Jual</p>
+
+                    </div>
+
+                    <div class="stat-divider"></div>
+
+                    <div class="stat-item-box">
+
+                        <p style="font-size: 1.5rem; font-weight: 800; margin: 0;">Hemat</p>
+
+                        <p>Harga Terjangkau</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- SEKSI MITRA & KERJA SAMA (DINAMIS DARI SUPABASE) -->
+
+        <section class="partners-section" id="mitra-kerja-sama">
+
+            <div class="container">
+
+                <div class="section-title">
+
+                    <h2>Mitra &amp; Kerja Sama</h2>
+
+                    <p>Bersama mitra, LITERA Hub membangun ekosistem literasi yang lebih luas dan mudah diakses.</p>
+
+                </div>
+
+                <div class="partners-grid" id="partners-grid" aria-live="polite">
+
+                    <p class="partners-empty">Memuat mitra kerja sama...</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+
+
+    <!-- HALAMAN BARU PEMBACA ARTIKEL (FULL PAGE VIEW - BUKAN MODAL JENDELA) -->
+
+    <section id="page-article-view" class="article-fullpage-section hidden">
+
+        <div class="container">
+
+            <div class="article-fullpage-wrapper">
+
+                <div class="article-fullpage-topbar">
+
+                    <button type="button" onclick="closeArticleFullPage('artikel')" class="btn-back-article">
+
+                        <i class="fa-solid fa-arrow-left"></i>
+
+                        <span>Kembali ke Daftar Artikel</span>
+
+                    </button>
+
+                    <span id="reader-category" class="article-badge blue" style="position: static; display: inline-block;">Opini</span>
+
+                </div>
+
+
+
+                <article class="article-fullpage-card">
+
+                    <img id="reader-img" src="" alt="Cover artikel literasi LITERA" class="article-fullpage-cover" onerror="this.style.display='none'">
+
+                    <h2 id="reader-title" style="font-size: clamp(1.55rem, 3vw, 2.15rem); font-weight: 800; line-height: 1.3; margin-bottom: 1rem;">Judul Artikel</h2>
+
+
+
+                    <div class="article-fullpage-meta">
+
+                        <span><i class="fa-regular fa-calendar"></i> <span id="reader-date">08 Nov 2026</span></span>
+
+                        <span>•</span>
+
+                        <span><i class="fa-regular fa-user"></i> <span id="reader-author">Redaksi Litera</span></span>
+
+                        <span>•</span>
+
+                        <span><i class="fa-regular fa-clock"></i> <span id="reader-readtime">3 Menit Baca</span></span>
+
+                    </div>
+
+
+
+                    <div id="reader-body" class="article-fullpage-body"></div>
+
+
+
+                    <div id="reader-external-wrap" style="margin-top: 2rem; display: none;">
+
+                        <a id="reader-external-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-read-more" style="text-decoration: none; display: inline-flex; align-items: center; gap: 0.45rem;">
+
+                            Baca Sumber Asli <i class="fa-solid fa-arrow-up-right-from-square"></i>
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+
+                <div class="related-articles-box">
+
+                    <div class="section-title" style="text-align: left; margin-bottom: 1.25rem;">
+
+                        <h3 style="font-size: 1.3rem;">Artikel Literasi Lainnya</h3>
+
+                        <p style="font-size: 0.875rem;">Jelajahi publikasi dan wawasan menarik lainnya di LITERA Hub.</p>
+
+                    </div>
+
+                    <div class="articles-grid" id="related-articles-grid"></div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- MODAL GUEST AUTH INTERCEPTOR -->
+
+    <div id="guest-auth-modal" class="modal-overlay">
+
+        <div class="modal-card">
+
+            <div class="modal-icon">
+
+                <i class="fa-solid fa-lock"></i>
+
+            </div>
+
+            <h3 class="modal-title">Akses Terbatas untuk Guest</h3>
+
+            <p id="modal-guest-text" class="modal-desc">
+
+                Silakan masuk atau buat akun LITERA terlebih dahulu untuk menggunakan fitur ini.
+
+            </p>
+
+            <div class="modal-actions">
+
+                <button type="button" onclick="closeGuestModal()" class="btn-modal-cancel">Nanti Saja</button>
+
+                <a href="/login/index.html" class="btn-modal-login">Masuk Sekarang</a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- FOOTER DINAMIS -->
+
+    <footer class="litera-main-footer" id="litera-footer">
+
+        <div class="litera-footer-container">
+
+            <div>
+
+                <div class="footer-brand-row">
+
+                    <img id="footer-logo-img" src="../foto/logo.jpeg" alt="Logo LITERA Hub" onerror="this.src='https://via.placeholder.com/46?text=L'">
+
+                    <div>
+
+                        <div id="footer-org-name" class="footer-brand-title">LITERA</div>
+
+                        <div id="footer-tagline" class="footer-brand-sub">Digital Library &amp; Hub</div>
+
+                    </div>
+
+                </div>
+
+                <p id="footer-copyright-text" class="footer-copyright">© 2026 LITERA. Seluruh Hak Dilindungi.</p>
+
+                <div class="footer-social-links">
+
+                    <a id="footer-fb-link" href="https://facebook.com" target="_blank" rel="noopener noreferrer" title="Facebook" aria-label="Facebook LITERA"><i class="fa-brands fa-facebook-f"></i></a>
+
+                    <a id="footer-ig-link" href="https://instagram.com" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Instagram LITERA"><i class="fa-brands fa-instagram"></i></a>
+
+                    <a id="footer-tt-link" href="https://tiktok.com" target="_blank" rel="noopener noreferrer" title="TikTok" aria-label="TikTok LITERA"><i class="fa-brands fa-tiktok"></i></a>
+
+                    <a id="footer-yt-link" href="https://youtube.com" target="_blank" rel="noopener noreferrer" title="YouTube" aria-label="YouTube LITERA"><i class="fa-brands fa-youtube"></i></a>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="footer-nav-col">
+
+                <h4>PRODUCT</h4>
+
+                <ul>
+
+                    <li><a href="../login/index.html">Katalog Buku</a></li>
+
+                    <li><a href="../login/index.html">Sirkulasi Buku</a></li>
+
+                    <li><a href="../login/index.html">Barter Buku</a></li>
+
+                    <li><a href="../login/index.html">Paket Akademik</a></li>
+
+                </ul>
+
+            </div>
+
+
+
+            <div class="footer-nav-col">
+
+                <h4>FEATURES</h4>
+
+                <ul>
+
+                    <li><a href="#artikel" onclick="closeArticleFullPage('artikel')">Artikel &amp; Publikasi</a></li>
+
+                    <li><a href="../Katalog/index.html">Pencarian Pintar</a></li>
+
+                    <li><a href="../login/index.html">Manajemen Akun</a></li>
+
+                </ul>
+
+            </div>
+
+
+
+            <div class="footer-nav-col">
+
+                <h4>COMPANY</h4>
+
+                <ul>
+
+                    <li><a href="#tentang-kami" onclick="closeArticleFullPage('tentang-kami')">Tentang Kami</a></li>
+
+                    <li><a href="#privasi">Kebijakan Privasi</a></li>
+
+                    <li><a href="#syarat">Syarat &amp; Ketentuan</a></li>
+
+                    <li><a id="footer-contact-link" href="mailto:admin@litera.app">Kontak Kami</a></li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+
+    <!-- JAVASCRIPT SLIDER, PROMO, ARTIKEL & LOGIKA KATALOG LANDING PAGE -->
+
+    <script>
+
+        const SUPABASE_PROJECT_URL = 'https://ygtbxmhslohgofwwksjt.supabase.co';
+
+        const SUPABASE_DEFAULT_KEY = 'sb_publishable_ayyZ90SPYFKdWuuliWMr9g_GxUOxA9t';
+
+        const literaBroadcastChannel = (typeof BroadcastChannel !== 'undefined')
+
+            ? new BroadcastChannel('litera_sync')
+
+            : null;
+
+
+
+        function getApiBaseUrl() {
+
+            const isLocalLiveServer =
+
+                ['127.0.0.1', 'localhost'].includes(window.location.hostname) &&
+
+                window.location.port !== '3000';
+
+            if (isLocalLiveServer || !window.location.origin || window.location.origin === 'null' || window.location.protocol === 'file:') {
+
+                return 'http://127.0.0.1:3000';
+
+            }
+
+            return '';
+
+        }
+
+
+
+        function updateLandingSeoMeta({ title, description }) {
+
+            if (title) {
+
+                document.title = title;
+
+                const ogTitle = document.querySelector('meta[property="og:title"]');
+
+                const twTitle = document.querySelector('meta[name="twitter:title"]');
+
+                if (ogTitle) ogTitle.setAttribute('content', title);
+
+                if (twTitle) twTitle.setAttribute('content', title);
+
+            }
+
+            if (description) {
+
+                const metaDesc = document.querySelector('meta[name="description"]');
+
+                const ogDesc = document.querySelector('meta[property="og:description"]');
+
+                const twDesc = document.querySelector('meta[name="twitter:description"]');
+
+                if (metaDesc) metaDesc.setAttribute('content', description);
+
+                if (ogDesc) ogDesc.setAttribute('content', description);
+
+                if (twDesc) twDesc.setAttribute('content', description);
+
+            }
+
+        }
+
+
+
+        function syncLandingItemListJsonLd(bookList = []) {
+
+            const jsonLdEl = document.getElementById('litera-landing-jsonld');
+
+            if (!jsonLdEl) return;
+
+
+
+            try {
+
+                const parsed = JSON.parse(jsonLdEl.textContent || '{}');
+
+                const graph = Array.isArray(parsed['@graph']) ? parsed['@graph'].filter(node => node['@type'] !== 'ItemList') : [];
+
+                const items = (Array.isArray(bookList) ? bookList : []).slice(0, 12).map((b, index) => ({
+
+                    '@type': 'ListItem',
+
+                    position: index + 1,
+
+                    item: {
+
+                        '@type': 'Book',
+
+                        name: b.title || '',
+
+                        author: {
+
+                            '@type': 'Person',
+
+                            name: b.author || 'Penulis'
+
+                        },
+
+                        genre: b.category || 'Buku',
+
+                        image: b.img || '../foto/logo.jpeg',
+
+                        offers: {
+
+                            '@type': 'Offer',
+
+                            priceCurrency: 'IDR',
+
+                            price: Number(b.price) || 0,
+
+                            itemCondition: 'https://schema.org/UsedCondition',
+
+                            availability: isBookSoldOut(b)
+
+                                ? 'https://schema.org/OutOfStock'
+
+                                : 'https://schema.org/InStock'
+
+                        }
+
+                    }
+
+                }));
+
+
+
+                graph.push({
+
+                    '@type': 'ItemList',
+
+                    '@id': 'https://websitelitera.vercel.app/#book-list',
+
+                    name: 'Koleksi Buku Bekas LITERA Hub',
+
+                    numberOfItems: items.length,
+
+                    itemListElement: items
+
+                });
+
+
+
+                jsonLdEl.textContent = JSON.stringify({
+
+                    '@context': 'https://schema.org',
+
+                    '@graph': graph
+
+                });
+
+            } catch (err) {
+
+                console.warn('Gagal sinkronisasi JSON-LD landing page:', err);
+
+            }
+
+        }
+
+
+
+        async function fetchSupabaseTableRows(tableName) {
+
+            const cfg = window.LITERA_SUPABASE || { url: SUPABASE_PROJECT_URL, anonKey: SUPABASE_DEFAULT_KEY };
+
+            const controller = new AbortController();
+
+            const timer = setTimeout(() => controller.abort(), 5000);
+
+            try {
+
+                const res = await fetch(`${cfg.url}/rest/v1/${tableName}?select=*`, {
+
+                    method: 'GET',
+
+                    cache: 'no-store',
+
+                    signal: controller.signal,
+
+                    headers: {
+
+                        'Content-Type': 'application/json',
+
+                        'apikey': cfg.anonKey,
+
+                        'Authorization': `Bearer ${cfg.anonKey}`
+
+                    }
+
+                });
+
+                if (!res.ok) return null;
+
+                const data = await res.json().catch(() => null);
+
+                return Array.isArray(data) ? data : null;
+
+            } catch (_) {
+
+                return null;
+
+            } finally {
+
+                clearTimeout(timer);
+
+            }
+
+        }
+
+
+
+        function isBookSoldOut(book) {
+
+            const rawStock = book.Stok ?? book.stok ?? book.stock;
+
+            const hasStockVal = rawStock !== undefined && rawStock !== null && rawStock !== '';
+
+            const numStock = hasStockVal ? Number(rawStock) : 1;
+
+            const status = String(book.Status ?? book.status ?? '').toUpperCase().trim();
+
+            return numStock <= 0 || ['SOLD OUT', 'TERJUAL', 'HABIS', 'HABIS TERJUAL'].includes(status);
+
+        }
+
+
+
+        // ==========================================
+
+        // HERO SLIDER DINAMIS (TABEL: hero_slides)
+
+        // ==========================================
+
+        let currentSlide = 0;
+
+        let totalSlides = 3;
+
+        const slider = document.getElementById('heroSlider');
+
+        let slideInterval = null;
+
+
+
+        function escapeHeroHtml(val) {
+
+            return String(val ?? '').replace(/[&<>"']/g, ch => ({
+
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+
+            }[ch]));
+
+        }
+
+
+
+        function renderHeroSlides(slidesList = []) {
+
+            if (!slider) return;
+
+            const dotsContainer = document.getElementById('heroSliderDots');
+
+            const validSlides = (Array.isArray(slidesList) ? slidesList : [])
+
+                .filter(s => s && (s.title || s.highlight_text))
+
+                .sort((a, b) => Number(a.sort_order || 0) - Number(b.sort_order || 0));
+
+
+
+            if (validSlides.length === 0) return;
+
+
+
+            totalSlides = validSlides.length;
+
+            slider.style.width = `${totalSlides * 100}%`;
+
+
+
+            slider.innerHTML = validSlides.map((s, idx) => {
+
+                const title = escapeHeroHtml(s.title || '');
+
+                const highlight = escapeHeroHtml(s.highlight_text || '');
+
+                const desc = escapeHeroHtml(s.description || '');
+
+                const btnText = escapeHeroHtml(s.button_text || 'Jelajahi Katalog');
+
+                const btnLink = String(s.button_link || '#katalog-section').trim();
+
+                const imgSrc = escapeHeroHtml(s.img || 'https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=600&auto=format&fit=crop&q=80');
+
+                const isTitipJual = btnLink === '#titip-jual';
+
+                const btnMarkup = isTitipJual
+
+                    ? `<a href="javascript:void(0)" onclick="promptGuestLogin('Titip Jual Buku')" class="btn-primary"><i class="fa-solid fa-hand-holding-hand"></i> ${btnText}</a>`
+
+                    : `<a href="${escapeHeroHtml(btnLink)}" class="btn-primary"><i class="fa-solid fa-rocket"></i> ${btnText}</a>`;
+
+                const headingTag = idx === 0 ? 'h1' : 'h2';
+
+
+
+                return `
+
+                    <div class="slide" style="width: ${100 / totalSlides}%;">
+
+                        <div class="hero-content">
+
+                            <${headingTag}>${title} <span>${highlight}</span></${headingTag}>
+
+                            <p>${desc}</p>
+
+                            <div class="hero-btns">${btnMarkup}</div>
+
+                        </div>
+
+                        <div class="hero-image">
+
+                            <img src="${imgSrc}" alt="${title} ${highlight} - LITERA Hub" onerror="this.src='https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=600&auto=format&fit=crop&q=80'">
+
+                        </div>
+
+                    </div>
+
+                `;
+
+            }).join('');
+
+
+
+            if (dotsContainer) {
+
+                dotsContainer.innerHTML = validSlides.map((_, idx) =>
+
+                    `<span class="dot ${idx === 0 ? 'active' : ''}" onclick="goToSlide(${idx})"></span>`
+
+                ).join('');
+
+            }
+
+
+
+            currentSlide = 0;
+
+            updateSlider();
+
+        }
+
+
+
+        async function fetchHeroSlidesFromDatabase() {
+
+            try {
+
+                const cached = JSON.parse(localStorage.getItem('litera_hero_slides_cache') || 'null');
+
+                if (Array.isArray(cached) && cached.length > 0) renderHeroSlides(cached);
+
+            } catch (_) {}
+
+
+
+            const rows = await fetchSupabaseTableRows('hero_slides');
+
+            if (Array.isArray(rows) && rows.length > 0) {
+
+                renderHeroSlides(rows);
+
+                try { localStorage.setItem('litera_hero_slides_cache', JSON.stringify(rows)); } catch (_) {}
+
+            }
+
+        }
+
+
+
+        function updateSlider() {
+
+            if (!slider || totalSlides <= 0) return;
+
+            const percentage = currentSlide * (100 / totalSlides);
+
+            slider.style.transform = `translateX(-${percentage}%)`;
+
+            const currentDots = document.querySelectorAll('#heroSliderDots .dot');
+
+            currentDots.forEach((dot, index) => {
+
+                dot.classList.toggle('active', index === currentSlide);
+
+            });
+
+        }
+
+
+
+        function nextSlide() {
+
+            currentSlide = (currentSlide + 1) % totalSlides;
+
+            updateSlider();
+
+        }
+
+
+
+        function goToSlide(index) {
+
+            currentSlide = index;
+
+            updateSlider();
+
+            resetTimer();
+
+        }
+
+
+
+        function startTimer() {
+
+            if (!slideInterval) {
+
+                slideInterval = setInterval(nextSlide, 4000);
+
+            }
+
+        }
+
+
+
+        function resetTimer() {
+
+            clearInterval(slideInterval);
+
+            slideInterval = null;
+
+            startTimer();
+
+        }
+
+
+
+        // ==========================================
+
+        // PAKET & PROMO DINAMIS (TABEL: promotions)
+
+        // ==========================================
+
+        function isPromotionActiveNow(promo) {
+
+            if (!promo || promo.is_active === false) return false;
+
+            const todayStr = new Date().toISOString().split('T')[0];
+
+            if (promo.start_date && todayStr < String(promo.start_date)) return false;
+
+            if (promo.end_date && todayStr > String(promo.end_date)) return false;
+
+            return true;
+
+        }
+
+
+
+        function renderPromotionsSection(rows = []) {
+
+            const container = document.getElementById('promotions-dynamic-container');
+
+            if (!container) return;
+
+
+
+            const activeList = (Array.isArray(rows) ? rows : [])
+
+                .filter(isPromotionActiveNow)
+
+                .sort((a, b) => Number(a.sort_order || 0) - Number(b.sort_order || 0));
+
+
+
+            if (activeList.length === 0) {
+
+                container.style.display = 'none';
+
+                container.innerHTML = '';
+
+                return;
+
+            }
+
+
+
+            container.style.display = 'grid';
+
+            container.classList.toggle('is-multi', activeList.length > 1);
+
+
+
+            container.innerHTML = activeList.map(p => {
+
+                const title = escapeHeroHtml(p.title || 'Paket Promo LITERA');
+
+                const label = escapeHeroHtml(p.label || 'PAKET BUNDLING HEMAT');
+
+                const desc = escapeHeroHtml(p.description || '');
+
+                const origPrice = Number(p.original_price || 0);
+
+                const promoPrice = Number(p.promo_price || 0);
+
+                const btnText = escapeHeroHtml(p.button_text || 'Beli Paket');
+
+                const btnLink = String(p.button_link || '').trim();
+
+                const imgUrl = String(p.image_url || '').trim();
+
+
+
+                const imgHtml = imgUrl
+
+                    ? `<img src="${escapeHeroHtml(imgUrl)}" alt="Paket promo ${title}" class="promo-banner-thumb" onerror="this.style.display='none'">`
+
+                    : '';
+
+
+
+                const oldPriceHtml = origPrice > promoPrice
+
+                    ? `<span class="price-old" style="font-size: 0.78rem; text-decoration: line-through;">Rp ${origPrice.toLocaleString('id-ID')}</span>`
+
+                    : '';
+
+
+
+                const actionBtnHtml = btnLink
+
+                    ? `<a href="${escapeHeroHtml(btnLink)}" class="btn-dark" style="display: inline-block; margin-top: 0.5rem; background: #111; color: #fff; text-decoration: none; padding: 0.52rem 1rem; border-radius: 0.5rem; font-size: 0.75rem; font-weight: 700;">${btnText}</a>`
+
+                    : `<button type="button" onclick="promptGuestLogin('${title.replace(/'/g, "\\'")}')" class="btn-dark" style="margin-top: 0.5rem; background: #111; color: #fff; border: none; padding: 0.52rem 1rem; border-radius: 0.5rem; font-size: 0.75rem; font-weight: 700; cursor: pointer;">${btnText}</button>`;
+
+
+
+                return `
+
+                    <div class="promo-banner-card bundle-card">
+
+                        <div class="promo-banner-left">
+
+                            ${imgHtml}
+
+                            <div>
+
+                                <span class="badge-bundle" style="background: #f1f5f9; color: #701D28; font-size: 0.625rem; font-weight: 800; padding: 0.25rem 0.5rem; border-radius: 0.25rem; display: inline-block; margin-bottom: 0.45rem;">${label}</span>
+
+                                <h2 class="bundle-title" style="font-size: 1.08rem; font-weight: 800; margin-bottom: 0.25rem;">${title}</h2>
+
+                                <p class="bundle-sub" style="font-size: 0.78rem; margin: 0;">${desc}</p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="promo-banner-pricing">
+
+                            <div>
+
+                                ${oldPriceHtml}
+
+                                <span class="price-new" style="font-size: 1.15rem; font-weight: 800; display: block;">Rp ${promoPrice.toLocaleString('id-ID')}</span>
+
+                            </div>
+
+                            ${actionBtnHtml}
+
+                        </div>
+
+                    </div>
+
+                `;
+
+            }).join('');
+
+        }
+
+
+
+        async function fetchPromotionsFromDatabase() {
+
+            try {
+
+                const cached = JSON.parse(localStorage.getItem('litera_promotions_cache') || 'null');
+
+                if (Array.isArray(cached) && cached.length > 0) {
+
+                    renderPromotionsSection(cached);
+
+                }
+
+            } catch (_) {}
+
+
+
+            const rows = await fetchSupabaseTableRows('promotions');
+
+            if (Array.isArray(rows)) {
+
+                renderPromotionsSection(rows);
+
+                try { localStorage.setItem('litera_promotions_cache', JSON.stringify(rows)); } catch (_) {}
+
+            }
+
+        }
+
+
+
+        let allBooks = [];
+
+        let books = [];
+
+        let selectedPdp = null;
+
+        let allArticles = [];
+
+        let activeArticleIndex = null;
+
+
+
+        const DEFAULT_ARTICLES = [
+
+            {
+
+                id: 'default-art-1',
+
+                title: 'Hanya untuk Menikmati Aroma Buku Baru pun Ikut-ikutan Dibegal...',
+
+                category: 'Opini',
+
+                author: 'Kompasiana Hub',
+
+                published_date: '2026-11-08',
+
+                img: 'https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=500&auto=format&fit=crop&q=80',
+
+                excerpt: 'Refleksi realitas sosial dan kecintaan terhadap sensasi lembaran buku baru di tengah tantangan zaman...',
+
+                content: 'Refleksi realitas sosial dan kecintaan terhadap sensasi lembaran buku baru di tengah tantangan zaman.',
+
+                external_url: 'https://www.kompasiana.com/agushadisaja/6aec2054c925c47c6e18a3c9/hanya-untuk-menikmati-aroma-buku-baru-pun-ikut-ikutan-dibegal-di-negara-ini'
+
+            },
+
+            {
+
+                id: 'default-art-2',
+
+                title: 'Buku yang Wajib Dibaca: Inspirasi dari Lembar ke Lembar',
+
+                category: 'Inspirasi',
+
+                author: 'Literasi Kita',
+
+                published_date: '2026-11-08',
+
+                img: 'https://images.unsplash.com/photo-1495446815901-a7297e633e8d?w=500&auto=format&fit=crop&q=80',
+
+                excerpt: 'Rekomendasi bahan bacaan pilihan yang mampu memperluas wawasan dan pola pikir kritis mahasiswa...',
+
+                content: 'Rekomendasi bahan bacaan pilihan yang mampu memperluas wawasan dan pola pikir kritis mahasiswa.',
+
+                external_url: 'https://ruangbuku.id/artikel/buku-yang-wajib-dibaca-inspirasi-dari-lembar/'
+
+            },
+
+            {
+
+                id: 'default-art-3',
+
+                title: 'Cerita Anak 5 Tahun Punya IQ 141, Sudah Baca 3.000 Buku Dari Kecil',
+
+                category: 'Tokoh',
+
+                author: 'Redaksi Kompasiana',
+
+                published_date: '2026-11-08',
+
+                img: 'https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=500&auto=format&fit=crop&q=80',
+
+                excerpt: 'Kisah menakjubkan tentang kekuatan kebiasaan membaca sejak dini dan stimulasi literasi keluarga...',
+
+                content: 'Kisah menakjubkan tentang kekuatan kebiasaan membaca sejak dini dan stimulasi literasi keluarga.',
+
+                external_url: 'https://health.detik.com/berita-detikhealth/d-8737715/cerita-anak-5-tahun-punya-iq-141-sudah-baca-3-000-buku-dari-kecil'
+
+            }
+
+        ];
+
+
+
+        const localCovers = {
+
+            "Risalah Kebangkitan - Penalaran terhadap Realitas Akhirat": { author: "Badiuzzaman Said Nursi", category: "Agama", grade: "Grade B+ (Layak Baca)", price: 45000, img: "../foto/risalah kebangkitan.jpeg", desc: "Judul: Risalah Kebangkitan – Penalaran terhadap Realitas Akhirat\nPenulis: Badiuzzaman Said Nursi (Risalah Nur Press)\nKondisi Fisik: Grade B+ (Layak Baca / Pre-loved Good Condition)\nDetail: Sudut cover kanan atas & bawah sedikit berlekuk/aus pemakaian wajar." },
+
+            "Namaku Alam": { author: "Leila S. Chudori", category: "Fiksi", grade: "Grade A (Mulus)", price: 75000, img: "../foto/namaku alam.jpeg", desc: "Judul: Namaku Alam\nPenulis: Leila S. Chudori (Penerbit KPG)\nKondisi Fisik: Grade A (Pre-loved Like New / Mulus Original)\nDetail: Kertas bersih, tidak ada coretan, sangat terawat." },
+
+            "Animal Farm (Republik Hewan)": { author: "George Orwell", category: "Fiksi", grade: "Grade A (Mulus)", price: 55000, img: "../foto/animal farm.jpeg", desc: "Judul: Animal Farm (Republik Hewan)\nPenulis: George Orwell (Gramedia Pustaka Utama)\nKondisi Fisik: Grade A (Mulus Original)\nDetail: Novel klasik satire politik yang sangat direkomendasikan untuk dibaca." },
+
+            "Angel & Demon": { author: "Helena Abidin, Suhartono Chandra, Timoteus Talip", category: "Bisnis", grade: "Grade A (Mulus)", price: 65000, img: "../foto/angel & demon.jpeg", desc: "Judul: Angel & Demon\nPenulis: Helena Abidin, Suhartono Chandra, Timoteus Talip (Grasindo)\nCatatan: National Bestseller.\nDetail: Buku bisnis dan strategi korporasi berkualitas tinggi." },
+
+            "Filsafat Sains - Dari Newton, Einstein hingga Sains-Data": { author: "Dimitri Mahayana", category: "Filsafat", grade: "Grade B (Layak)", price: 60000, img: "../foto/filsafat sains.jpeg", desc: "Judul: Filsafat Sains – Dari Newton, Einstein hingga Sains-Data\nPenulis: Dimitri Mahayana\nKondisi Fisik: Grade B (Layak)\nDetail: Catatan pinggir tipis dengan stabilo pada beberapa halaman penting." },
+
+            "Filosofi Teras - Filsafat Yunani-Romawi Kuno": { author: "Henry Manampiring", category: "Filsafat", grade: "Grade A (Mulus)", price: 68000, img: "../foto/filosofi teras.jpeg", desc: "Judul: Filosofi Teras\nPenulis: Henry Manampiring\nCatatan: National Best Seller Stoisisme Modern.\nDetail: Buku panduan mengatasi emosi negatif dan mental tangguh." },
+
+            "Tentang Kamu": { author: "Tere Liye", category: "Fiksi", grade: "Grade B+ (Layak Baca)", price: 58000, img: "../foto/tentang kamu.jpeg", desc: "Judul: Tentang Kamu\nPenulis: Tere Liye\nKondisi Fisik: Grade B+ (Preloved Bagus).\nDetail: Novel drama pencarian jati diri yang emosional dan penuh inspirasi." },
+
+            "Pulang": { author: "Leila S. Chudori", category: "Fiksi", grade: "Grade A (Mulus)", price: 72000, img: "../foto/pulang.jpeg", desc: "Judul: Pulang\nPenulis: Leila S. Chudori (Penerbit KPG)\nKondisi Fisik: Grade A (Mulus Original).\nDetail: Kisah eksil politik Indonesia 1965 di Paris dengan latar belakang kuliner." },
+
+            "Hujan": { author: "Tere Liye", category: "Fiksi", grade: "Grade A (Mulus)", price: 62000, img: "../foto/hujan.jpeg", desc: "Judul: Hujan\nPenulis: Tere Liye (Gramedia Pustaka Utama)\nKondisi Fisik: Grade A (Mulus Original).\nDetail: Novel percintaan berlatar belakang masa depan tentang persahabatan, cinta, dan melupakan." }
+
+        };
+
+
+
+        document.addEventListener('DOMContentLoaded', () => {
+
+            updateSlider();
+
+            startTimer();
+
+            fetchHeroSlidesFromDatabase();
+
+            fetchPromotionsFromDatabase();
+
+            fetchBooksFromBackend();
+
+            fetchArticlesFromDatabase();
+
+            fetchPartnersFromDatabase();
+
+            fetchFooterSettings();
+
+
+
+            const sliderWrapper = document.querySelector('.hero-slider-wrapper');
+
+            if (sliderWrapper) {
+
+                sliderWrapper.addEventListener('mouseenter', () => {
+
+                    clearInterval(slideInterval);
+
+                    slideInterval = null;
+
+                });
+
+                sliderWrapper.addEventListener('mouseleave', () => {
+
+                    startTimer();
+
+                });
+
+            }
+
+        });
+
+
+
+        // ==========================================
+
+        // ARTIKEL DINAMIS (HALAMAN PENUH / NEW PAGE)
+
+        // ==========================================
+
+        function getArticleBadgeClass(category) {
+
+            const cat = String(category || '').toLowerCase();
+
+            if (cat.includes('inspirasi') || cat.includes('ulasan')) return 'green';
+
+            return 'blue';
+
+        }
+
+
+
+        function formatArticleDateId(dateVal) {
+
+            if (!dateVal) return '08 Nov 2026';
+
+            const parsed = new Date(dateVal);
+
+            if (Number.isNaN(parsed.getTime())) return String(dateVal);
+
+            return parsed.toLocaleDateString('id-ID', {
+
+                day: '2-digit',
+
+                month: 'short',
+
+                year: 'numeric'
+
+            });
+
+        }
+
+
+
+        function buildArticleCardHtml(art, idx) {
+
+            const badgeClass = getArticleBadgeClass(art.category);
+
+            const dateLabel = formatArticleDateId(art.published_date);
+
+            const imgSrc = art.img || 'https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=500&auto=format&fit=crop&q=80';
+
+            const hasExternal = Boolean(art.external_url && String(art.external_url).trim() !== '');
+
+            const actionHtml = hasExternal
+
+                ? `<a href="${escapeHeroHtml(art.external_url)}" target="_blank" rel="noopener noreferrer" class="btn-read-more" style="text-decoration: none;">
+
+                       Baca Artikel Asli <i class="fa-solid fa-arrow-up-right-from-square"></i>
+
+                   </a>`
+
+                : `<button type="button" onclick="openArticleFullPage(${idx})" class="btn-read-more" style="cursor: pointer; font-family: inherit;">
+
+                       Baca Selengkapnya <i class="fa-solid fa-arrow-right"></i>
+
+                   </button>`;
+
+
+
+            return `
+
+                <article class="article-card">
+
+                    <div class="article-badge ${badgeClass}">${escapeHeroHtml(art.category || 'Opini')}</div>
+
+                    <img src="${escapeHeroHtml(imgSrc)}" alt="Cover artikel ${escapeHeroHtml(art.title || 'Artikel Literasi')}" class="article-img" style="cursor: ${hasExternal ? 'default' : 'pointer'};" onclick="${hasExternal ? '' : `openArticleFullPage(${idx})`}" onerror="this.src='https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=500&auto=format&fit=crop&q=80'">
+
+                    <div class="article-content">
+
+                        <span class="article-date"><i class="fa-regular fa-calendar"></i> ${dateLabel}</span>
+
+                        <h3 style="cursor: ${hasExternal ? 'default' : 'pointer'};" onclick="${hasExternal ? '' : `openArticleFullPage(${idx})`}">${escapeHeroHtml(art.title || 'Artikel Literasi')}</h3>
+
+                        <p>${escapeHeroHtml(art.excerpt || '')}</p>
+
+                        <div class="article-author">
+
+                            <i class="fa-regular fa-user"></i> ${escapeHeroHtml(art.author || 'Redaksi Litera')}
+
+                        </div>
+
+                        ${actionHtml}
+
+                    </div>
+
+                </article>
+
+            `;
+
+        }
+
+
+
+        function renderArticlesGrid(articlesList = []) {
+
+            const grid = document.getElementById('articles-grid');
+
+            if (!grid) return;
+
+
+
+            const list = Array.isArray(articlesList) && articlesList.length > 0
+
+                ? articlesList
+
+                : DEFAULT_ARTICLES;
+
+
+
+            allArticles = list;
+
+            grid.innerHTML = list.map((art, idx) => buildArticleCardHtml(art, idx)).join('');
+
+
+
+            if (activeArticleIndex !== null && allArticles[activeArticleIndex]) {
+
+                renderRelatedArticles(activeArticleIndex);
+
+            }
+
+        }
+
+
+
+        function renderRelatedArticles(excludeIndex) {
+
+            const relatedGrid = document.getElementById('related-articles-grid');
+
+            if (!relatedGrid) return;
+
+
+
+            const others = allArticles
+
+                .map((art, idx) => ({ art, idx }))
+
+                .filter(item => item.idx !== excludeIndex)
+
+                .slice(0, 3);
+
+
+
+            if (others.length === 0) {
+
+                relatedGrid.innerHTML = '<p style="color: #64748b; font-size: 0.875rem;">Belum ada artikel lainnya.</p>';
+
+                return;
+
+            }
+
+
+
+            relatedGrid.innerHTML = others.map(item => buildArticleCardHtml(item.art, item.idx)).join('');
+
+        }
+
+
+
+        function openArticleFullPage(index) {
+
+            const art = allArticles[index];
+
+            if (!art) return;
+
+            activeArticleIndex = index;
+
+
+
+            const mainContent = document.getElementById('landing-main-content');
+
+            const articlePage = document.getElementById('page-article-view');
+
+            const imgEl = document.getElementById('reader-img');
+
+            const catEl = document.getElementById('reader-category');
+
+            const titleEl = document.getElementById('reader-title');
+
+            const dateEl = document.getElementById('reader-date');
+
+            const authorEl = document.getElementById('reader-author');
+
+            const readTimeEl = document.getElementById('reader-readtime');
+
+            const bodyEl = document.getElementById('reader-body');
+
+            const extWrap = document.getElementById('reader-external-wrap');
+
+            const extLink = document.getElementById('reader-external-link');
+
+
+
+            const fullText = String(art.content || art.excerpt || '');
+
+            const wordCount = fullText.trim().split(/\s+/).filter(Boolean).length;
+
+            const estMinutes = Math.max(1, Math.ceil(wordCount / 180));
+
+
+
+            if (catEl) {
+
+                catEl.textContent = art.category || 'Opini';
+
+                catEl.className = `article-badge ${getArticleBadgeClass(art.category)}`;
+
+                catEl.style.position = 'static';
+
+                catEl.style.display = 'inline-block';
+
+            }
+
+            if (imgEl) {
+
+                if (art.img) {
+
+                    imgEl.src = art.img;
+
+                    imgEl.alt = `Cover artikel ${art.title || 'Artikel Literasi'}`;
+
+                    imgEl.style.display = 'block';
+
+                } else {
+
+                    imgEl.style.display = 'none';
+
+                }
+
+            }
+
+            if (titleEl) titleEl.textContent = art.title || '';
+
+            if (dateEl) dateEl.textContent = formatArticleDateId(art.published_date);
+
+            if (authorEl) authorEl.textContent = art.author || 'Redaksi Litera';
+
+            if (readTimeEl) readTimeEl.textContent = `${estMinutes} Menit Baca`;
+
+            if (bodyEl) bodyEl.textContent = fullText;
+
+
+
+            if (extWrap && extLink) {
+
+                if (art.external_url && String(art.external_url).trim() !== '') {
+
+                    extLink.href = art.external_url;
+
+                    extWrap.style.display = 'block';
+
+                } else {
+
+                    extWrap.style.display = 'none';
+
+                }
+
+            }
+
+
+
+            updateLandingSeoMeta({
+
+                title: `${art.title || 'Artikel Literasi'} | LITERA Hub`,
+
+                description: (art.excerpt || fullText || '').slice(0, 155)
+
+            });
+
+
+
+            renderRelatedArticles(index);
+
+
+
+            if (mainContent) mainContent.classList.add('hidden');
+
+            if (articlePage) articlePage.classList.remove('hidden');
+
+
+
+            try {
+
+                window.history.replaceState(null, '', `#baca-artikel-${encodeURIComponent(art.id || index)}`);
+
+            } catch (_) {}
+
+
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        }
+
+
+
+        function closeArticleFullPage(scrollTargetId) {
+
+            const mainContent = document.getElementById('landing-main-content');
+
+            const articlePage = document.getElementById('page-article-view');
+
+            activeArticleIndex = null;
+
+
+
+            updateLandingSeoMeta({
+
+                title: 'LITERA Hub - Digital Library & Book Hub Makassar, Gowa, Maros',
+
+                description: 'LITERA Hub adalah platform digital library, marketplace buku bekas berkualitas, dan layanan titip jual buku akademik khusus mahasiswa di Makassar, Gowa, dan Maros.'
+
+            });
+
+
+
+            if (articlePage) articlePage.classList.add('hidden');
+
+            if (mainContent) mainContent.classList.remove('hidden');
+
+
+
+            if (scrollTargetId) {
+
+                const targetEl = document.getElementById(scrollTargetId);
+
+                if (targetEl) {
+
+                    targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+                    return;
+
+                }
+
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        }
+
+
+
+        async function fetchArticlesFromDatabase() {
+
+            try {
+
+                const cached = JSON.parse(localStorage.getItem('litera_articles_cache') || '[]');
+
+                if (Array.isArray(cached) && cached.length > 0) {
+
+                    renderArticlesGrid(cached);
+
+                }
+
+            } catch (_) {}
+
+
+
+            const sbArticles = await fetchSupabaseTableRows('articles');
+
+            if (Array.isArray(sbArticles) && sbArticles.length > 0) {
+
+                const sorted = sbArticles.sort((a, b) => {
+
+                    const diff = (Date.parse(b.published_date || '') || 0) - (Date.parse(a.published_date || '') || 0);
+
+                    return diff !== 0 ? diff : Number(b.id || 0) - Number(a.id || 0);
+
+                });
+
+                try {
+
+                    localStorage.setItem('litera_articles_cache', JSON.stringify(sorted));
+
+                } catch (_) {}
+
+                renderArticlesGrid(sorted);
+
+                return;
+
+            }
+
+
+
+            const baseUrl = getApiBaseUrl();
+
+            try {
+
+                const res = await fetch(`${baseUrl}/api/articles?t=${Date.now()}`, { cache: 'no-store' });
+
+                if (res.ok) {
+
+                    const data = await res.json();
+
+                    const rows = data.articles || data.data || (Array.isArray(data) ? data : []);
+
+                    if (Array.isArray(rows) && rows.length > 0) {
+
+                        try {
+
+                            localStorage.setItem('litera_articles_cache', JSON.stringify(rows));
+
+                        } catch (_) {}
+
+                        renderArticlesGrid(rows);
+
+                        return;
+
+                    }
+
+                }
+
+            } catch (_) {}
+
+
+
+            if (allArticles.length === 0) {
+
+                renderArticlesGrid(DEFAULT_ARTICLES);
+
+            }
+
+        }
+
+
+
+        // ==========================================
+
+        // MITRA & KERJA SAMA (SUPABASE)
+
+        // ==========================================
+
+        function escapePartnerHtml(value) {
+
+            return String(value ?? '').replace(/[&<>"']/g, char => ({
+
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+
+            })[char]);
+
+        }
+
+
+
+        function safePartnerUrl(value) {
+
+            const raw = String(value || '').trim();
+
+            if (!raw) return '';
+
+            try {
+
+                const parsed = new URL(raw, window.location.href);
+
+                return ['http:', 'https:'].includes(parsed.protocol) ? parsed.href : '';
+
+            } catch (_) {
+
+                return '';
+
+            }
+
+        }
+
+
+
+        function renderPartners(rows) {
+
+            const grid = document.getElementById('partners-grid');
+
+            if (!grid) return;
+
+
+
+            const partners = Array.isArray(rows) ? rows.filter(item =>
+
+                item && String(item.name || '').trim()
+
+            ) : [];
+
+
+
+            if (!partners.length) {
+
+                grid.innerHTML = '<p class="partners-empty">Informasi mitra kerja sama akan segera hadir.</p>';
+
+                return;
+
+            }
+
+
+
+            partners.sort((a, b) => String(a.name || '').localeCompare(String(b.name || ''), 'id'));
+
+
+
+            grid.innerHTML = partners.map(partner => {
+
+                const name = escapePartnerHtml(partner.name);
+
+                const type = escapePartnerHtml(partner.type || 'Mitra LITERA');
+
+                const logo = safePartnerUrl(partner.logo);
+
+                const website = safePartnerUrl(partner.website_url);
+
+                const logoMarkup = logo
+
+                    ? `<img class="partner-logo" src="${escapePartnerHtml(logo)}" alt="Logo mitra ${name}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"><span class="partner-logo-fallback" style="display:none"><i class="fa-solid fa-building"></i></span>`
+
+                    : '<span class="partner-logo-fallback"><i class="fa-solid fa-building"></i></span>';
+
+
+
+                const cardContent = `
+
+                    <span class="partner-logo-wrap">${logoMarkup}</span>
+
+                    <span class="partner-name">${name}</span>
+
+                    <span class="partner-type">${type}</span>
+
+                    ${website ? '<span style="font-size:.75rem;color:#64748b"><i class="fa-solid fa-arrow-up-right-from-square"></i> Kunjungi website</span>' : ''}
+
+                `;
+
+                return website
+
+                    ? `<a class="partner-card" href="${escapePartnerHtml(website)}" target="_blank" rel="noopener noreferrer">${cardContent}</a>`
+
+                    : `<div class="partner-card">${cardContent}</div>`;
+
+            }).join('');
+
+        }
+
+
+
+        async function fetchPartnersFromDatabase() {
+
+            const grid = document.getElementById('partners-grid');
+
+            if (grid) grid.innerHTML = '<p class="partners-empty">Memuat mitra kerja sama...</p>';
+
+
+
+            const rows = await fetchSupabaseTableRows('partners');
+
+            if (Array.isArray(rows)) {
+
+                renderPartners(rows);
+
+                try { localStorage.setItem('litera_partners_cache', JSON.stringify(rows)); } catch (_) {}
+
+                return;
+
+            }
+
+
+
+            try {
+
+                const cached = JSON.parse(localStorage.getItem('litera_partners_cache') || '[]');
+
+                renderPartners(Array.isArray(cached) ? cached : []);
+
+            } catch (_) {
+
+                renderPartners([]);
+
+            }
+
+        }
+
+
+
+        // ==========================================
+
+        // PENGATURAN FOOTER & BRANDING
+
+        // ==========================================
+
+        function applyWebsiteSettingsToLanding(s) {
+
+            if (!s || typeof s !== 'object') return;
+
+            if (s.logo) {
+
+                document.getElementById('footer-logo-img').src = s.logo;
+
+                const navLogo = document.getElementById('nav-logo-img');
+
+                if (navLogo) navLogo.src = s.logo;
+
+            }
+
+            if (s.favicon) {
+
+                const fav = document.getElementById('landing-dynamic-favicon');
+
+                if (fav) fav.href = s.favicon;
+
+            }
+
+            if (s.nama_organisasi) {
+
+                document.getElementById('footer-org-name').innerText = s.nama_organisasi;
+
+                const navOrg = document.getElementById('nav-org-name');
+
+                if (navOrg) navOrg.innerText = s.nama_organisasi;
+
+            }
+
+            if (s.tagline) {
+
+                document.getElementById('footer-tagline').innerText = s.tagline;
+
+                const navTagline = document.getElementById('nav-tagline');
+
+                if (navTagline) navTagline.innerText = s.tagline;
+
+            }
+
+            if (s.copyright_text) {
+
+                document.getElementById('footer-copyright-text').innerText = s.copyright_text;
+
+            }
+
+            if (s.link_facebook) document.getElementById('footer-fb-link').href = s.link_facebook;
+
+            if (s.link_instagram) document.getElementById('footer-ig-link').href = s.link_instagram;
+
+            if (s.link_tiktok) document.getElementById('footer-tt-link').href = s.link_tiktok;
+
+            if (s.link_youtube) document.getElementById('footer-yt-link').href = s.link_youtube;
+
+            if (s.email) document.getElementById('footer-contact-link').href = `mailto:${s.email}`;
+
+        }
+
+
+
+        async function fetchFooterSettings() {
+
+            try {
+
+                const cached = JSON.parse(localStorage.getItem('litera_site_settings') || 'null');
+
+                if (cached) applyWebsiteSettingsToLanding(cached);
+
+            } catch (_) {}
+
+
+
+            const sbSettings = await fetchSupabaseTableRows('web_settings');
+
+            if (Array.isArray(sbSettings) && sbSettings.length > 0) {
+
+                applyWebsiteSettingsToLanding(sbSettings[0]);
+
+                return;
+
+            }
+
+
+
+            const baseUrl = getApiBaseUrl();
+
+            fetch(`${baseUrl}/api/settings`, { cache: 'no-store' })
+
+                .then(res => res.json())
+
+                .then(data => {
+
+                    if (data.success && data.settings) applyWebsiteSettingsToLanding(data.settings);
+
+                })
+
+                .catch(err => console.warn('Gagal memuat pengaturan footer dari server:', err));
+
+        }
+
+
+
+        // ==========================================
+
+        // KATALOG BUKU (SUPABASE + BACKEND API)
+
+        // ==========================================
+
+        function buildFallbackCatalogList() {
+
+            return Object.keys(localCovers).map((title, idx) => ({
+
+                id: `local-${idx + 1}`,
+
+                title,
+
+                author: localCovers[title].author,
+
+                category: localCovers[title].category,
+
+                grade: localCovers[title].grade,
+
+                price: localCovers[title].price,
+
+                stock: 1,
+
+                status: 'READY',
+
+                rating: 4.8,
+
+                img: localCovers[title].img,
+
+                desc: localCovers[title].desc
+
+            }));
+
+        }
+
+
+
+        function mapBooksRowsToCatalog(dbData = []) {
+
+            return dbData.map((b, idx) => {
+
+                const local = localCovers[b.title] || {};
+
+                const rawStock = b.Stok ?? b.stok ?? b.stock;
+
+                const stockVal = (rawStock !== undefined && rawStock !== null && rawStock !== '')
+
+                    ? Number(rawStock)
+
+                    : 1;
+
+                const statusVal = b.Status ?? b.status ?? (stockVal <= 0 ? 'SOLD OUT' : 'READY');
+
+                const imgVal = b.img || b.cover_url || b.image_url || local.img || 'https://via.placeholder.com/120x150?text=Cover';
+
+
+
+                return {
+
+                    id: b.id ?? `book-${idx + 1}`,
+
+                    title: b.title,
+
+                    author: b.author || local.author || '',
+
+                    category: b.category || local.category || 'Fiksi',
+
+                    grade: b.grade || local.grade || 'Grade A (Mulus)',
+
+                    price: Number(b.price) || local.price || 0,
+
+                    stock: stockVal,
+
+                    status: statusVal,
+
+                    rating: b.rating || 4.8,
+
+                    img: imgVal,
+
+                    desc: b.description || b.desc || local.desc || 'Deskripsi lengkap belum tersedia.'
+
+                };
+
+            }).filter((v, i, a) => v.title && a.findIndex(t => t.title === v.title) === i);
+
+        }
+
+
+
+        async function fetchBooksFromBackend() {
+
+            const sbBooks = await fetchSupabaseTableRows('books');
+
+            if (Array.isArray(sbBooks) && sbBooks.length > 0) {
+
+                allBooks = mapBooksRowsToCatalog(sbBooks);
+
+                books = [...allBooks];
+
+                syncLandingItemListJsonLd(allBooks);
+
+                renderProducts(books);
+
+                return;
+
+            }
+
+
+
+            const baseUrl = getApiBaseUrl();
+
+            fetch(`${baseUrl}/api/books?t=${Date.now()}`, { cache: 'no-store' })
+
+                .then(res => {
+
+                    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+                    return res.json();
+
+                })
+
+                .then(result => {
+
+                    const dbData = result.books || result.data || [];
+
+                    if (result.success && Array.isArray(dbData) && dbData.length > 0) {
+
+                        allBooks = mapBooksRowsToCatalog(dbData);
+
+                        books = [...allBooks];
+
+                    } else {
+
+                        allBooks = buildFallbackCatalogList();
+
+                        books = [...allBooks];
+
+                    }
+
+                    syncLandingItemListJsonLd(allBooks);
+
+                    renderProducts(books);
+
+                })
+
+                .catch(err => {
+
+                    console.warn('Gagal terhubung ke API Backend, menampilkan katalog standar:', err);
+
+                    allBooks = buildFallbackCatalogList();
+
+                    books = [...allBooks];
+
+                    syncLandingItemListJsonLd(allBooks);
+
+                    renderProducts(books);
+
+                });
+
+        }
+
+
+
+        function navigate(page) {
+
+            closeArticleFullPage();
+
+            ['home', 'pdp'].forEach(p => {
+
+                const elem = document.getElementById(`page-${p}`);
+
+                if (elem) elem.classList.add('hidden');
+
+            });
+
+            document.getElementById(`page-${page}`).classList.remove('hidden');
+
+        }
+
+
+
+        function filterCatNav(category, evt) {
+
+            const navItems = document.querySelectorAll('.sub-nav .nav-item');
+
+            navItems.forEach(item => item.classList.remove('active'));
+
+
+
+            if (evt && evt.target) {
+
+                evt.target.classList.add('active');
+
+            }
+
+
+
+            document.getElementById('global-search').value = '';
+
+
+
+            if (category === 'All') {
+
+                books = [...allBooks];
+
+                updateLandingSeoMeta({
+
+                    title: 'LITERA Hub - Digital Library & Book Hub Makassar, Gowa, Maros',
+
+                    description: 'LITERA Hub adalah platform digital library, marketplace buku bekas berkualitas, dan layanan titip jual buku akademik khusus mahasiswa di Makassar, Gowa, dan Maros.'
+
+                });
+
+            } else {
+
+                books = allBooks.filter(b => b.category && b.category.toLowerCase() === category.toLowerCase());
+
+                updateLandingSeoMeta({
+
+                    title: `Buku Bekas ${category} di Makassar, Gowa, Maros | LITERA Hub`,
+
+                    description: `Temukan buku bekas kategori ${category} berkualitas dan terverifikasi QC fisik di LITERA Hub untuk mahasiswa Makassar, Gowa, dan Maros.`
+
+                });
+
+            }
+
+            renderProducts(books);
+
+        }
+
+
+
+        function handleSearch(query) {
+
+            closeArticleFullPage('katalog-section');
+
+            const q = query.toLowerCase().trim();
+
+            if (q === '') {
+
+                books = [...allBooks];
+
+            } else {
+
+                books = allBooks.filter(b =>
+
+                    (b.title && b.title.toLowerCase().includes(q)) ||
+
+                    (b.author && b.author.toLowerCase().includes(q)) ||
+
+                    (b.category && b.category.toLowerCase().includes(q))
+
+                );
+
+            }
+
+            renderProducts(books);
+
+        }
+
+
+
+        function renderProducts(list) {
+
+            const grid = document.getElementById('product-grid');
+
+            if (!grid) return;
+
+            grid.innerHTML = '';
+
+
+
+            if (list.length === 0) {
+
+                grid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: #64748b; padding: 2rem;">Buku tidak ditemukan atau belum ada data di database.</p>';
+
+                return;
+
+            }
+
+
+
+            list.forEach(b => {
+
+                const soldOut = isBookSoldOut(b);
+
+                grid.innerHTML += `
+
+                    <div class="product-card ${soldOut ? 'is-sold-out' : ''}">
+
+                        <div>
+
+                            <div class="product-img-wrapper" onclick="openPdp('${b.id}')" style="position: relative;">
+
+                                <img src="${escapeHeroHtml(b.img)}" alt="Sampul buku ${escapeHeroHtml(b.title)} karya ${escapeHeroHtml(b.author || 'penulis')}" onerror="this.src='https://via.placeholder.com/120x150?text=Cover'">
+
+                                <span class="badge-cat">${escapeHeroHtml(b.category)}</span>
+
+                                <span class="badge-grade">${escapeHeroHtml(b.grade)}</span>
+
+                                ${soldOut ? '<span class="badge-sold-out">SOLD OUT</span>' : ''}
+
+                            </div>
+
+                            <div class="product-info">
+
+                                <h3 onclick="openPdp('${b.id}')" class="product-title">${escapeHeroHtml(b.title)}</h3>
+
+                                <p class="product-author">${escapeHeroHtml(b.author)}</p>
+
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 0.5rem;">
+
+                                    <span class="product-price" style="${soldOut ? 'text-decoration: line-through; color: #94a3b8;' : ''}">Rp ${Number(b.price).toLocaleString('id-ID')}</span>
+
+                                    <span style="font-size: 0.75rem; color: #f59e0b; font-weight: 600;"><i class="fa-solid fa-star"></i> ${escapeHeroHtml(b.rating)}</span>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="product-action">
+
+                            ${soldOut
+
+                                ? '<button type="button" disabled class="btn-sold-out">Sold Out (Terjual)</button>'
+
+                                : '<button type="button" onclick="promptGuestLogin(\'Tambah ke Keranjang\')" class="btn-secondary">+ Keranjang</button>'
+
+                            }
+
+                        </div>
+
+                    </div>
+
+                `;
+
+            });
+
+        }
+
+
+
+        function openPdp(id) {
+
+            selectedPdp = allBooks.find(b => String(b.id) === String(id));
+
+            if (!selectedPdp) return;
+
+
+
+            const soldOut = isBookSoldOut(selectedPdp);
+
+            const pdpImg = document.getElementById('pdp-img');
+
+            pdpImg.src = selectedPdp.img;
+
+            pdpImg.alt = `Sampul detail buku ${selectedPdp.title} karya ${selectedPdp.author || 'penulis'}`;
+
+            pdpImg.style.filter = soldOut ? 'grayscale(100%) brightness(0.75)' : 'none';
+
+
+
+            document.getElementById('pdp-sold-badge').style.display = soldOut ? 'block' : 'none';
+
+            document.getElementById('pdp-title').innerText = selectedPdp.title;
+
+            document.getElementById('pdp-author').innerText = selectedPdp.author;
+
+            document.getElementById('pdp-category').innerText = selectedPdp.category;
+
+            document.getElementById('pdp-grade').innerText = selectedPdp.grade;
+
+            document.getElementById('pdp-price').innerText = `Rp ${Number(selectedPdp.price).toLocaleString('id-ID')}`;
+
+            document.getElementById('pdp-desc').innerText = selectedPdp.desc;
+
+
+
+            updateLandingSeoMeta({
+
+                title: `${selectedPdp.title} (${selectedPdp.grade}) | LITERA Hub`,
+
+                description: (selectedPdp.desc || `Buku bekas ${selectedPdp.title} karya ${selectedPdp.author} di LITERA Hub Makassar.`).replace(/\n+/g, ' ').slice(0, 155)
+
+            });
+
+
+
+            const stockBadge = document.getElementById('pdp-stock-badge');
+
+            const addBtn = document.getElementById('pdp-add-btn');
+
+            if (soldOut) {
+
+                stockBadge.innerText = 'SOLD OUT';
+
+                stockBadge.style.background = '#fee2e2';
+
+                stockBadge.style.color = '#991b1b';
+
+                addBtn.disabled = true;
+
+                addBtn.style.background = '#e2e8f0';
+
+                addBtn.style.color = '#64748b';
+
+                addBtn.style.border = '1px solid #cbd5e1';
+
+                addBtn.style.cursor = 'not-allowed';
+
+                addBtn.innerHTML = '<span>Sold Out (Terjual)</span>';
+
+            } else {
+
+                stockBadge.innerText = `Stok: ${selectedPdp.stock} Unit`;
+
+                stockBadge.style.background = '#dcfce7';
+
+                stockBadge.style.color = '#166534';
+
+                addBtn.disabled = false;
+
+                addBtn.style.background = '#701D28';
+
+                addBtn.style.color = '#fff';
+
+                addBtn.style.border = 'none';
+
+                addBtn.style.cursor = 'pointer';
+
+                addBtn.innerHTML = '<i class="fa-solid fa-cart-plus"></i> <span>Tambah ke Keranjang</span>';
+
+            }
+
+
+
+            navigate('pdp');
+
+        }
+
+
+
+        function promptGuestLogin(featureName) {
+
+            const modal = document.getElementById('guest-auth-modal');
+
+            const desc = document.getElementById('modal-guest-text');
+
+            desc.innerHTML = `Silakan masuk ke akun LITERA Anda terlebih dahulu untuk menggunakan fitur <strong>${escapeHeroHtml(featureName)}</strong>.`;
+
+            modal.classList.add('active');
+
+        }
+
+
+
+        function closeGuestModal() {
+
+            document.getElementById('guest-auth-modal').classList.remove('active');
+
+        }
+
+
+
+        // Sinkronisasi Real-Time saat Admin mengubah Promo, Hero Slide, Artikel, Mitra, atau Buku dari tab lain
+
+        window.addEventListener('storage', (event) => {
+
+            if (!event || !event.key) return;
+
+            if (event.key === 'litera_promotions_cache') {
+
+                fetchPromotionsFromDatabase();
+
+            } else if (event.key === 'litera_hero_slides_cache') {
+
+                fetchHeroSlidesFromDatabase();
+
+            } else if (event.key === 'litera_articles_cache') {
+
+                fetchArticlesFromDatabase();
+
+            } else if (event.key === 'litera_partners_cache') {
+
+                fetchPartnersFromDatabase();
+
+            } else if (event.key === 'litera_site_settings') {
+
+                fetchFooterSettings();
+
+            } else if (['litera_books_cache', 'litera_catalog_books', 'litera_book_stock_status'].includes(event.key)) {
+
+                fetchBooksFromBackend();
+
+            }
+
+        });
+
+
+
+        if (literaBroadcastChannel) {
+
+            literaBroadcastChannel.onmessage = (event) => {
+
+                if (!event.data || !event.data.type) return;
+
+                if (event.data.type === 'promotions-updated') {
+
+                    if (Array.isArray(event.data.promotions)) {
+
+                        renderPromotionsSection(event.data.promotions);
+
+                    } else {
+
+                        fetchPromotionsFromDatabase();
+
+                    }
+
+                } else if (event.data.type === 'hero-slides-updated') {
+
+                    if (Array.isArray(event.data.slides)) {
+
+                        renderHeroSlides(event.data.slides);
+
+                    } else {
+
+                        fetchHeroSlidesFromDatabase();
+
+                    }
+
+                } else if (event.data.type === 'articles-updated') {
+
+                    if (Array.isArray(event.data.articles) && event.data.articles.length > 0) {
+
+                        renderArticlesGrid(event.data.articles);
+
+                    } else {
+
+                        fetchArticlesFromDatabase();
+
+                    }
+
+                } else if (event.data.type === 'catalog-updated') {
+
+                    fetchBooksFromBackend();
+
+                } else if (event.data.type === 'partners-updated') {
+
+                    fetchPartnersFromDatabase();
+
+                }
+
+            };
+
+        }
+
+    </script>
+
+</body>
+
+</html>

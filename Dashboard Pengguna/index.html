@@ -1,0 +1,1697 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Pengguna - LITERA Hub</title>
+    <meta name="description" content="Dasbor akun anggota LITERA Hub untuk memantau riwayat pesanan buku, pelacakan resi pengiriman, status titip jual buku bekas, dan saldo Dompet Litera.">
+    <meta name="author" content="LITERA Digital Library & Hub">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#701D28">
+    <link rel="canonical" href="https://websitelitera.vercel.app/Dashboard%20Pengguna/index.html">
+    <link rel="icon" href="../foto/logo.jpeg">
+    <!-- CSS Utama Dashboard -->
+    <link rel="stylesheet" href="dashboardpengguna.css">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="../theme.js"></script>
+    <style>
+        .plain-status-text {
+            background: transparent !important;
+            border: none !important;
+            padding: 0 !important;
+            color: #334155 !important;
+            font-weight: 600;
+            display: inline-block;
+        }
+        .kpi-clickable {
+            cursor: pointer;
+        }
+        .wd-modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.58);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            justify-content: center;
+            align-items: center;
+            z-index: 1300;
+            padding: 1rem;
+        }
+        .wd-modal-card {
+            background: #ffffff;
+            width: 100%;
+            max-width: 490px;
+            max-height: 90vh;
+            overflow-y: auto;
+            border-radius: 18px;
+            box-shadow: 0 24px 48px rgba(15, 23, 42, 0.24);
+            border: 1px solid #e2e8f0;
+            overflow-x: hidden;
+        }
+        .wd-modal-header {
+            background: linear-gradient(135deg, #7a1c24 0%, #581218 100%);
+            color: #ffffff;
+            padding: 1.25rem 1.4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+        .wd-modal-header h3 {
+            margin: 0;
+            font-size: 1.06rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+        .wd-modal-header p {
+            margin: 0.25rem 0 0;
+            font-size: 0.78rem;
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 1.4;
+        }
+        .wd-close-btn {
+            background: rgba(255, 255, 255, 0.14);
+            border: none;
+            color: #ffffff;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .wd-close-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+        .wd-body {
+            padding: 1.25rem 1.4rem 1.4rem;
+        }
+        .wd-balance-banner {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 0.9rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        .wd-balance-banner span {
+            font-size: 0.78rem;
+            color: #64748b;
+            font-weight: 500;
+            display: block;
+        }
+        .wd-balance-banner strong {
+            font-size: 1.22rem;
+            color: #0f172a;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+        .wd-verified-pill {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: #15803d;
+            background: #dcfce7;
+            padding: 0.25rem 0.6rem;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+        .wd-field {
+            margin-bottom: 0.85rem;
+        }
+        .wd-field label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 0.35rem;
+        }
+        .wd-currency-wrap {
+            display: flex;
+            align-items: center;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 10px;
+            background: #ffffff;
+            overflow: hidden;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .wd-currency-wrap:focus-within {
+            border-color: #7a1c24;
+            box-shadow: 0 0 0 3px rgba(122, 28, 36, 0.12);
+        }
+        .wd-currency-prefix {
+            padding: 0.65rem 0.85rem;
+            background: #f1f5f9;
+            color: #334155;
+            font-weight: 700;
+            font-size: 0.92rem;
+            border-right: 1px solid #cbd5e1;
+            user-select: none;
+        }
+        .wd-currency-input {
+            width: 100%;
+            border: none;
+            outline: none;
+            padding: 0.65rem 0.85rem;
+            font-size: 1.02rem;
+            font-weight: 700;
+            color: #0f172a;
+            background: transparent;
+        }
+        .wd-quick-chips {
+            display: flex;
+            gap: 0.45rem;
+            margin-top: 0.45rem;
+            flex-wrap: wrap;
+        }
+        .wd-chip-btn {
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            color: #334155;
+            font-size: 0.74rem;
+            font-weight: 600;
+            padding: 0.28rem 0.65rem;
+            border-radius: 999px;
+            cursor: pointer;
+        }
+        .wd-chip-btn:hover {
+            background: #7a1c24;
+            border-color: #7a1c24;
+            color: #ffffff;
+        }
+        .wd-input, .wd-select {
+            width: 100%;
+            padding: 0.62rem 0.8rem;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 0.86rem;
+            color: #0f172a;
+            background: #ffffff;
+            box-sizing: border-box;
+            outline: none;
+        }
+        .wd-input:focus, .wd-select:focus {
+            border-color: #7a1c24;
+            box-shadow: 0 0 0 3px rgba(122, 28, 36, 0.12);
+        }
+        .wd-summary-box {
+            background: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            border-radius: 10px;
+            padding: 0.75rem 0.9rem;
+            margin: 0.9rem 0 1rem;
+            font-size: 0.8rem;
+        }
+        .wd-summary-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.35rem;
+            color: #475569;
+        }
+        .wd-summary-row:last-child {
+            margin-bottom: 0;
+            padding-top: 0.45rem;
+            border-top: 1px solid #e2e8f0;
+            font-weight: 700;
+            color: #0f172a;
+            font-size: 0.86rem;
+        }
+        .wd-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.6rem;
+        }
+        .wd-btn-cancel {
+            padding: 0.6rem 1rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            background: #ffffff;
+            color: #334155;
+            font-weight: 600;
+            font-size: 0.84rem;
+            cursor: pointer;
+        }
+        .wd-btn-submit {
+            padding: 0.6rem 1.2rem;
+            border: none;
+            border-radius: 10px;
+            background: #7a1c24;
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 0.84rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+        .wd-btn-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        .wd-history-section {
+            margin-top: 1.15rem;
+            padding-top: 0.95rem;
+            border-top: 1px solid #e2e8f0;
+        }
+        .wd-history-title {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin: 0 0 0.55rem;
+        }
+        .wd-history-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.55rem 0.7rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            margin-bottom: 0.4rem;
+            font-size: 0.78rem;
+            background: #ffffff;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER NAVIGATION -->
+    <header class="site-header">
+        <div class="header-container">
+            <!-- Brand Logo Litera Berupa Gambar -->
+            <div class="brand-logo" onclick="location.href='../Katalog/index.html'" style="cursor: pointer;">
+                <img src="../foto/logo.jpeg" alt="Logo LITERA Hub" style="height: 40px; width: auto; object-fit: contain; border-radius: 6px;">
+                
+                <div class="brand-tagline">
+                    <span class="brand-tagline-title">LITERA</span>
+                    <span class="brand-tagline-sub">Digital Library &amp; Hub</span>
+                </div>
+            </div>
+
+            <!-- Header Profile Info -->
+            <div class="header-user-info" style="position: relative;">
+                <div class="notification-badge" id="user-notif-bell-btn" onclick="toggleUserNotifDropdown(event)" role="button" tabindex="0" aria-label="Buka Notifikasi Akun" style="cursor: pointer;">
+                    <i class="fa-solid fa-bell"></i>
+                    <span class="dot" id="user-notif-dot" style="display: none;"></span>
+                </div>
+
+                <div id="user-notif-dropdown" style="display: none; position: fixed; top: 68px; right: 16px; width: min(360px, calc(100vw - 32px)); max-height: 70vh; overflow-y: auto; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; box-shadow: 0 14px 30px rgba(15,23,42,0.14); z-index: 1200; text-align: left;">
+                    <div style="padding: 0.7rem 0.95rem; border-bottom: 1px solid #f1f5f9; display: flex; justify-content: space-between; align-items: center;">
+                        <strong style="font-size: 0.86rem; color: #0f172a;">Notifikasi</strong>
+                        <button type="button" onclick="markAllUserNotifsRead()" style="background: transparent; color: #334155; border: 1px solid #cbd5e1; border-radius: 6px; padding: 0.22rem 0.55rem; font-size: 0.74rem; font-weight: 600; cursor: pointer;">Tandai Dibaca</button>
+                    </div>
+                    <div id="user-notif-list" style="padding: 0.45rem;"></div>
+                </div>
+
+                <div class="user-profile-btn" onclick="showSection('profile-section')" style="cursor: pointer;">
+                    <img src="../foto/logo.jpeg" alt="Foto Profil Pengguna" class="avatar" id="header-avatar-img">
+                    <div class="profile-text">
+                        <span class="username" id="header-user-name">Pengguna Litera</span>
+                        <span class="user-role" id="header-user-role">Anggota Litera</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- DASHBOARD CONTAINER -->
+    <div class="dashboard-container">
+
+        <!-- SIDEBAR NAVIGATION -->
+        <aside class="sidebar" aria-label="Menu Navigasi Pengguna">
+            <div class="user-card-summary">
+                <img src="../foto/logo.jpeg" alt="Foto Profil Anggota" class="avatar-large" id="sidebar-avatar-img">
+                <h4 class="user-name" id="sidebar-user-name">Pengguna Litera</h4>
+                <p class="user-email" id="sidebar-user-email">-</p>
+                <span class="badge-status"><i class="fa-solid fa-circle-check"></i> Terverifikasi</span>
+            </div>
+
+            <nav class="sidebar-menu">
+                <!-- Tombol Home -->
+                <a href="../Katalog/index.html" id="menu-home" class="menu-item">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Home</span>
+                </a>
+                <button type="button" onclick="showSection('overview-section')" id="menu-overview" class="menu-item active">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>Ringkasan Akun</span>
+                </button>
+                <button type="button" onclick="showSection('orders-section')" id="menu-orders" class="menu-item">
+                    <i class="fa-solid fa-box"></i>
+                    <span>Pesanan Saya</span>
+                </button>
+                <button type="button" onclick="showSection('titip-section')" id="menu-titip" class="menu-item">
+                    <i class="fa-solid fa-hand-holding-hand"></i>
+                    <span>Titip Jual</span>
+                </button>
+                <button type="button" onclick="showSection('profile-section')" id="menu-profile" class="menu-item">
+                    <i class="fa-solid fa-user-gear"></i>
+                    <span>Perbarui Profil</span>
+                </button>
+                <a href="../Landing Pages/index.html" onclick="clearTabLockedUserSession()" class="menu-item logout-btn">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Keluar (Logout)</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- MAIN CONTENT AREA -->
+        <main class="main-content">
+
+            <!-- SECTION 1: RINGKASAN AKUN -->
+            <div id="overview-section" class="dashboard-section active-section">
+                <div class="section-header">
+                    <h1 id="welcome-title" style="font-size: 1.45rem; margin: 0 0 0.25rem;">Halo, Pengguna Litera! &#128075;</h1>
+                    <p>Selamat datang kembali di panel dashboard akun Litera Anda.</p>
+                </div>
+
+                <!-- STATS CARDS GRID -->
+                <div class="stats-grid">
+                    <div class="stat-card kpi-clickable" id="kpi-orders-card" onclick="showSection('orders-section')" role="button" tabindex="0">
+                        <div class="stat-icon red"><i class="fa-solid fa-shopping-bag"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-label">Total Pesanan</span>
+                            <span class="stat-value" id="stat-user-orders">0 Buku</span>
+                        </div>
+                    </div>
+                    <div class="stat-card kpi-clickable" id="kpi-consignments-card" onclick="showSection('titip-section')" role="button" tabindex="0">
+                        <div class="stat-icon dark"><i class="fa-solid fa-book-bookmark"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-label">Buku Dititipkan</span>
+                            <span class="stat-value" id="stat-user-consignments">0 Unit</span>
+                        </div>
+                    </div>
+                    <div class="stat-card kpi-clickable" id="kpi-balance-card" onclick="openWithdrawModal()" role="button" tabindex="0" title="Klik untuk mengajukan penarikan saldo">
+                        <div class="stat-icon green"><i class="fa-solid fa-wallet"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-label">Saldo Dompet Litera</span>
+                            <span class="stat-value" id="stat-user-balance">Rp 0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ACTIVE SHIPMENT TRACKER -->
+                <div class="content-card">
+                    <div class="card-title-bar">
+                        <h3><i class="fa-solid fa-truck-fast"></i> Pengiriman Aktif (AWB Tracking)</h3>
+                        <span class="badge-tag plain-status-text" id="tracking-badge-status">-</span>
+                    </div>
+                    <div class="tracking-summary" id="active-tracking-container">
+                        <p style="color:#666; padding: 0.75rem 0;">Belum ada pengiriman aktif saat ini.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 2: PESANAN SAYA -->
+            <div id="orders-section" class="dashboard-section">
+                <div class="section-header">
+                    <h2>Riwayat Pesanan Buku</h2>
+                    <p>Daftar transaksi pembelian buku Anda di Litera.</p>
+                </div>
+                <div class="content-card">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>No. Invoice</th>
+                                <th>Buku</th>
+                                <th>Tanggal</th>
+                                <th>Total Tagihan</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="user-orders-table-body">
+                            <tr>
+                                <td colspan="5" style="text-align:center; padding: 1.25rem; color:#666;">Memuat riwayat pesanan dari database...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- SECTION 3: TITIP JUAL -->
+            <div id="titip-section" class="dashboard-section">
+                <div class="section-header">
+                    <h2>Titip Jual Buku Bekas</h2>
+                    <p>Pantau status stok buku yang sedang Anda titipkan di Litera Hub.</p>
+                </div>
+                <div class="content-card">
+                    <div class="card-title-bar">
+                        <h3>Daftar Buku Dititipkan</h3>
+                        <button type="button" class="btn-primary-sm" onclick="location.href='../Katalog/index.html'">+ Ajukan Titip Jual</button>
+                    </div>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Judul Buku</th>
+                                <th>Kategori</th>
+                                <th>Biaya Tayang Katalog</th>
+                                <th>Status QC</th>
+                            </tr>
+                        </thead>
+                        <tbody id="user-titip-table-body">
+                            <tr>
+                                <td colspan="4" style="text-align:center; padding: 1.25rem; color:#666;">Memuat daftar buku titipan dari database...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- SECTION 4: PERBARUI PROFIL PENGGUNA -->
+            <div id="profile-section" class="dashboard-section">
+                <div class="section-header">
+                    <h2>Perbarui Profil Pengguna</h2>
+                    <p>Ubah data diri, nomor kontak, dan alamat pengiriman default Anda.</p>
+                </div>
+
+                <div class="content-card">
+                    <form class="profile-form" onsubmit="handleProfileSubmit(event)">
+                        <!-- Avatar Change Box -->
+                        <div class="avatar-edit-box">
+                            <img src="../foto/logo.jpeg" alt="Pratinjau Foto Profil" class="avatar-preview" id="avatar-preview-img">
+                            <div class="avatar-edit-info">
+                                <h4>Foto Profil Anda</h4>
+                                <p>Gunakan foto formal/semi-formal berukuran maksimal 2MB.</p>
+                                
+                                <input type="file" id="hidden-file-input" accept="image/*" style="display: none;" onchange="previewProfilePhoto(event)">
+                                <button type="button" class="btn-secondary-sm" onclick="document.getElementById('hidden-file-input').click();">Ganti Foto</button>
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="input-group">
+                                <label for="prof-name"><i class="fa-solid fa-user"></i> Nama Lengkap</label>
+                                <input type="text" id="prof-name" value="" placeholder="Masukkan nama lengkap" required>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="prof-email"><i class="fa-solid fa-envelope"></i> Email Akademik / Utama</label>
+                                <input type="email" id="prof-email" value="" placeholder="Masukkan email" required>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="prof-phone"><i class="fa-solid fa-phone"></i> Nomor WhatsApp</label>
+                                <input type="text" id="prof-phone" value="" placeholder="Masukkan nomor WhatsApp" required>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="prof-region"><i class="fa-solid fa-map-location-dot"></i> Wilayah Utama</label>
+                                <select id="prof-region" class="form-select">
+                                    <option value="Makassar">Kota Makassar (Lokal)</option>
+                                    <option value="Gowa">Kabupaten Gowa</option>
+                                    <option value="Maros">Kabupaten Maros</option>
+                                </select>
+                            </div>
+
+                            <div class="input-group full-width">
+                                <label for="prof-address"><i class="fa-solid fa-house"></i> Alamat Lengkap Pengiriman</label>
+                                <textarea id="prof-address" rows="3" placeholder="Masukkan alamat lengkap pengiriman" required></textarea>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn-submit">
+                                <i class="fa-solid fa-floppy-disk"></i>
+                                <span>Simpan Perubahan Profil</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- MODAL PENCAIRAN DANA DOMPET LITERA -->
+    <div id="modal-withdraw-litera" class="wd-modal-backdrop" onclick="if(event.target === this) closeWithdrawModal()">
+        <div class="wd-modal-card">
+            <div class="wd-modal-header">
+                <div>
+                    <h3>Penarikan Dana Dompet Litera</h3>
+                    <p>Cairkan hasil penjualan buku titipan Anda secara penuh ke rekening bank atau e-wallet terdaftar.</p>
+                </div>
+                <button type="button" class="wd-close-btn" onclick="closeWithdrawModal()" aria-label="Tutup Jendela Penarikan">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="wd-body">
+                <div class="wd-balance-banner">
+                    <div>
+                        <span>Saldo Tersedia untuk Penarikan</span>
+                        <strong id="wd-available-balance">Rp 0</strong>
+                    </div>
+                    <div class="wd-verified-pill">
+                        <i class="fa-solid fa-shield-check"></i> Bebas Biaya Admin
+                    </div>
+                </div>
+
+                <form id="wd-form" onsubmit="handleWithdrawSubmit(event)">
+                    <div class="wd-field">
+                        <label for="wd-amount-formatted">Nominal Penarikan</label>
+                        <div class="wd-currency-wrap">
+                            <span class="wd-currency-prefix">Rp</span>
+                            <input type="text" id="wd-amount-formatted" class="wd-currency-input" inputmode="numeric" autocomplete="off" placeholder="0" oninput="handleWithdrawAmountInput(this)" required>
+                        </div>
+                        <input type="hidden" id="wd-amount" value="0">
+                        <div class="wd-quick-chips">
+                            <button type="button" class="wd-chip-btn" onclick="setWithdrawPercent(0.25)">25%</button>
+                            <button type="button" class="wd-chip-btn" onclick="setWithdrawPercent(0.5)">50%</button>
+                            <button type="button" class="wd-chip-btn" onclick="setWithdrawPercent(1)">Tarik Semua</button>
+                        </div>
+                    </div>
+
+                    <div class="wd-field">
+                        <label for="wd-method">Metode Tujuan Transfer</label>
+                        <select id="wd-method" class="wd-select">
+                            <option value="Bank BCA">Bank BCA</option>
+                            <option value="Bank BRI">Bank BRI</option>
+                            <option value="Bank BNI">Bank BNI</option>
+                            <option value="Bank Mandiri">Bank Mandiri</option>
+                            <option value="Bank BSI">Bank Syariah Indonesia (BSI)</option>
+                            <option value="DANA">DANA</option>
+                            <option value="GoPay">GoPay</option>
+                            <option value="OVO">OVO</option>
+                            <option value="ShopeePay">ShopeePay</option>
+                        </select>
+                    </div>
+
+                    <div class="wd-field">
+                        <label for="wd-account">Nomor Rekening / Nomor Akun E-Wallet</label>
+                        <input type="text" id="wd-account" class="wd-input" inputmode="numeric" required placeholder="Masukkan nomor rekening atau nomor HP tujuan">
+                    </div>
+
+                    <div class="wd-field">
+                        <label for="wd-holder">Nama Lengkap Pemilik Rekening</label>
+                        <input type="text" id="wd-holder" class="wd-input" required placeholder="Masukkan nama sesuai buku tabungan atau akun e-wallet">
+                    </div>
+
+                    <div class="wd-summary-box">
+                        <div class="wd-summary-row">
+                            <span>Nominal Penarikan</span>
+                            <span id="wd-summary-nominal">Rp 0</span>
+                        </div>
+                        <div class="wd-summary-row">
+                            <span>Biaya Layanan Transfer</span>
+                            <span>Rp 0 (Gratis)</span>
+                        </div>
+                        <div class="wd-summary-row">
+                            <span>Total Dana Diterima</span>
+                            <span id="wd-summary-net">Rp 0</span>
+                        </div>
+                    </div>
+
+                    <div class="wd-actions">
+                        <button type="button" class="wd-btn-cancel" onclick="closeWithdrawModal()">Batal</button>
+                        <button type="submit" id="wd-submit-btn" class="wd-btn-submit">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>Ajukan Penarikan</span>
+                        </button>
+                    </div>
+                </form>
+
+                <div class="wd-history-section">
+                    <h4 class="wd-history-title">Riwayat Pengajuan Penarikan</h4>
+                    <div id="wd-history-list">
+                        <p style="margin:0; color:#64748b; font-size:0.78rem;">Memuat riwayat penarikan...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        const hostNameLower = String(window.location.hostname || '').toLowerCase();
+        const isLocalOrigin = !hostNameLower || ['127.0.0.1', 'localhost'].includes(hostNameLower);
+        const API_BASE_URL = isLocalOrigin && window.location.port !== '3000'
+            ? 'http://127.0.0.1:3000'
+            : '';
+
+        const SUPABASE_URL_USER = 'https://ygtbxmhslohgofwwksjt.supabase.co';
+        const SUPABASE_KEY_USER = 'sb_publishable_ayyZ90SPYFKdWuuliWMr9g_GxUOxA9t';
+        const CATALOG_LISTING_FEE = 10000;
+
+        const userBroadcastChannel = (typeof BroadcastChannel !== 'undefined')
+            ? new BroadcastChannel('litera_sync')
+            : null;
+
+        const TAB_SESSION_USER_KEY = 'litera_tab_locked_user_v1';
+        const TAB_SESSION_SECTION_KEY = 'litera_tab_active_section_v1';
+
+        let isSyncingOrders = false;
+        let isSyncingConsignments = false;
+        let isSubmittingWithdraw = false;
+        let latestOrdersForUser = [];
+        let latestConsignmentsForUser = [];
+        let readNotificationIds = new Set();
+        let tabPinnedUser = null;
+
+        function formatRupiahDigits(num) {
+            const clean = Math.max(0, Math.floor(Number(num) || 0));
+            return clean > 0 ? clean.toLocaleString('id-ID') : '';
+        }
+
+        function updateWithdrawSummary(amount) {
+            const safeAmount = Math.max(0, Math.floor(Number(amount) || 0));
+            const formatted = `Rp ${safeAmount.toLocaleString('id-ID')}`;
+            const nomEl = document.getElementById('wd-summary-nominal');
+            const netEl = document.getElementById('wd-summary-net');
+            if (nomEl) nomEl.textContent = formatted;
+            if (netEl) netEl.textContent = formatted;
+        }
+
+        function handleWithdrawAmountInput(inputEl) {
+            const digitsOnly = String(inputEl.value || '').replace(/[^0-9]/g, '');
+            const numericVal = digitsOnly ? parseInt(digitsOnly, 10) : 0;
+            const hiddenInput = document.getElementById('wd-amount');
+            if (hiddenInput) hiddenInput.value = String(numericVal);
+            inputEl.value = formatRupiahDigits(numericVal);
+            updateWithdrawSummary(numericVal);
+        }
+
+        function setWithdrawPercent(ratio) {
+            const user = getLoggedInUser();
+            const available = Math.max(0, Math.floor(Number((user && user.balance) || 0)));
+            const targetAmount = ratio === 1 ? available : Math.floor(available * ratio);
+            const formattedInput = document.getElementById('wd-amount-formatted');
+            const hiddenInput = document.getElementById('wd-amount');
+            if (hiddenInput) hiddenInput.value = String(targetAmount);
+            if (formattedInput) formattedInput.value = formatRupiahDigits(targetAmount);
+            updateWithdrawSummary(targetAmount);
+        }
+
+        function isNonUserRole(roleVal) {
+            const r = String(roleVal || '').trim().toLowerCase();
+            return ['admin', 'superadmin', 'staff', 'operator'].includes(r);
+        }
+
+        function getAccountStorageKey(userObj) {
+            if (!userObj || typeof userObj !== 'object') return 'guest';
+            const email = String(userObj.email || '').trim().toLowerCase();
+            const id = userObj.id !== undefined && userObj.id !== null ? String(userObj.id).trim().toLowerCase() : '';
+            const name = String(userObj.nama || userObj.name || userObj.username || '').trim().toLowerCase();
+            return email || id || name || 'guest';
+        }
+
+        function readPinnedTabUser() {
+            try {
+                const rawTab = sessionStorage.getItem(TAB_SESSION_USER_KEY);
+                if (rawTab) {
+                    const parsed = JSON.parse(rawTab);
+                    if (parsed && typeof parsed === 'object' && !isNonUserRole(parsed.role)) {
+                        return parsed;
+                    }
+                }
+            } catch (_) {}
+            return null;
+        }
+
+        function writePinnedTabUser(userObj) {
+            if (!userObj || typeof userObj !== 'object' || isNonUserRole(userObj.role)) return;
+            const accKey = getAccountStorageKey(userObj);
+            let savedAccountProfile = null;
+            try {
+                savedAccountProfile = JSON.parse(localStorage.getItem(`litera_user_profile_${accKey}`) || 'null');
+            } catch (_) {}
+
+            const mergedUser = {
+                ...(savedAccountProfile && typeof savedAccountProfile === 'object' ? savedAccountProfile : {}),
+                ...userObj,
+                role: userObj.role || (savedAccountProfile && savedAccountProfile.role) || 'Anggota Litera'
+            };
+
+            tabPinnedUser = mergedUser;
+            try {
+                sessionStorage.setItem(TAB_SESSION_USER_KEY, JSON.stringify(mergedUser));
+                localStorage.setItem(`litera_user_profile_${accKey}`, JSON.stringify(mergedUser));
+            } catch (_) {}
+        }
+
+        function clearTabLockedUserSession() {
+            tabPinnedUser = null;
+            try {
+                sessionStorage.removeItem(TAB_SESSION_USER_KEY);
+                sessionStorage.removeItem(TAB_SESSION_SECTION_KEY);
+                localStorage.removeItem('user');
+            } catch (_) {}
+        }
+
+        function getLoggedInUser() {
+            if (tabPinnedUser && typeof tabPinnedUser === 'object') {
+                return tabPinnedUser;
+            }
+
+            const pinned = readPinnedTabUser();
+            if (pinned) {
+                tabPinnedUser = pinned;
+                return pinned;
+            }
+
+            try {
+                const raw = localStorage.getItem('user');
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && typeof parsed === 'object' && !isNonUserRole(parsed.role)) {
+                        writePinnedTabUser(parsed);
+                        return tabPinnedUser;
+                    }
+                }
+            } catch (e) {}
+
+            return null;
+        }
+
+        function buildAvatarUrl(user, displayName) {
+            const customPhoto = user && (user.foto || user.avatar || user.photo);
+            if (customPhoto) {
+                return customPhoto;
+            }
+            const initial = encodeURIComponent((displayName || 'L').trim().charAt(0).toUpperCase() || 'L');
+            return `https://ui-avatars.com/api/?name=${initial}&background=7a1c24&color=ffffff&bold=true`;
+        }
+
+        function applyLoggedInUserProfile() {
+            const user = getLoggedInUser();
+            if (!user) return null;
+
+            const displayName = (user.nama || user.name || user.username) || 'Pengguna Litera';
+            const displayEmail = user.email || '-';
+            const displayRole = user.role || 'Anggota Litera';
+            const avatarSrc = buildAvatarUrl(user, displayName);
+
+            document.getElementById('header-user-name').textContent = displayName;
+            document.getElementById('header-user-role').textContent = displayRole;
+            document.getElementById('sidebar-user-name').textContent = displayName;
+            document.getElementById('sidebar-user-email').textContent = displayEmail;
+            document.getElementById('welcome-title').textContent = `Halo, ${displayName}! &#128075;`.replace('&#128075;', '👋');
+
+            const headerAvatar = document.getElementById('header-avatar-img');
+            const sidebarAvatar = document.getElementById('sidebar-avatar-img');
+            const previewAvatar = document.getElementById('avatar-preview-img');
+
+            [headerAvatar, sidebarAvatar, previewAvatar].forEach(imgEl => {
+                if (imgEl) {
+                    imgEl.src = avatarSrc;
+                    imgEl.alt = displayName;
+                }
+            });
+
+            document.getElementById('prof-name').value = displayName !== 'Pengguna Litera' ? displayName : '';
+            if (user.email) document.getElementById('prof-email').value = user.email;
+            if (user.phone || user.no_telp) document.getElementById('prof-phone').value = user.phone || user.no_telp;
+            if (user.region || user.wilayah) document.getElementById('prof-region').value = user.region || user.wilayah;
+            if (user.address || user.alamat) document.getElementById('prof-address').value = user.address || user.alamat;
+            if (user.balance !== undefined) {
+                document.getElementById('stat-user-balance').textContent = `Rp ${Number(user.balance).toLocaleString('id-ID')}`;
+            }
+
+            return { ...user, nama: displayName };
+        }
+
+        function showSection(sectionId) {
+            const validSections = ['overview-section', 'orders-section', 'titip-section', 'profile-section'];
+            const targetId = validSections.includes(sectionId) ? sectionId : 'overview-section';
+
+            const sections = document.querySelectorAll('.dashboard-section');
+            sections.forEach(sec => sec.classList.remove('active-section'));
+
+            const menuItems = document.querySelectorAll('.sidebar-menu .menu-item');
+            menuItems.forEach(item => item.classList.remove('active'));
+
+            const targetSection = document.getElementById(targetId);
+            if (targetSection) targetSection.classList.add('active-section');
+
+            const targetMenuId = 'menu-' + targetId.replace('-section', '');
+            const targetMenu = document.getElementById(targetMenuId);
+            if (targetMenu) targetMenu.classList.add('active');
+
+            try {
+                sessionStorage.setItem(TAB_SESSION_SECTION_KEY, targetId);
+            } catch (_) {}
+        }
+
+        let tempNewAvatar = null;
+        function previewProfilePhoto(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    tempNewAvatar = e.target.result;
+                    document.getElementById('avatar-preview-img').src = tempNewAvatar;
+                }
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function handleProfileSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('prof-name').value.trim();
+            const email = document.getElementById('prof-email').value.trim();
+            const phone = document.getElementById('prof-phone').value.trim();
+            const region = document.getElementById('prof-region').value;
+            const address = document.getElementById('prof-address').value.trim();
+
+            let user = { ...(getLoggedInUser() || {}) };
+            user.nama = name;
+            user.name = name;
+            user.email = email;
+            user.phone = phone;
+            user.region = region;
+            user.address = address;
+            if (tempNewAvatar) {
+                user.avatar = tempNewAvatar;
+                user.foto = tempNewAvatar;
+            }
+
+            writePinnedTabUser(user);
+            applyLoggedInUserProfile();
+            alert(`Profil pengguna atas nama "${name}" berhasil diperbarui.`);
+        }
+
+        async function supabaseUserRest(table, { method = 'GET', body = null, matchColumn = 'id', matchValue = null, orderBy = 'id.asc' } = {}) {
+            let url = `${SUPABASE_URL_USER}/rest/v1/${table}`;
+            if (method === 'GET' && !String(table).includes('?')) {
+                url += `?select=*&order=${encodeURIComponent(orderBy)}`;
+            } else if ((method === 'PATCH' || method === 'DELETE') && matchValue !== null && matchValue !== undefined) {
+                url += `?${encodeURIComponent(matchColumn)}=eq.${encodeURIComponent(String(matchValue))}`;
+            }
+
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), 5000);
+            try {
+                const res = await fetch(url, {
+                    method,
+                    cache: 'no-store',
+                    signal: controller.signal,
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'apikey': SUPABASE_KEY_USER,
+                        'Authorization': `Bearer ${SUPABASE_KEY_USER}`,
+                        'Prefer': 'return=representation'
+                    },
+                    body: body ? JSON.stringify(body) : undefined
+                });
+                if (!res.ok) return null;
+                return await res.json().catch(() => null);
+            } catch (_) {
+                return null;
+            } finally {
+                clearTimeout(timer);
+            }
+        }
+
+        async function syncUserBalanceFromSupabase() {
+            const user = getLoggedInUser();
+            if (!user || !user.email) return 0;
+
+            const rows = await supabaseUserRest(
+                `users?select=id,email,balance&email=ilike.${encodeURIComponent(user.email)}`,
+                { method: 'GET' }
+            );
+            const matched = Array.isArray(rows) ? rows[0] : null;
+            const balance = matched ? Number(matched.balance || 0) : Number(user.balance || 0);
+
+            user.balance = balance;
+            if (matched && matched.id !== undefined) user.id = matched.id;
+            writePinnedTabUser(user);
+
+            const balText = `Rp ${balance.toLocaleString('id-ID')}`;
+            const balEl = document.getElementById('stat-user-balance');
+            const modalBalEl = document.getElementById('wd-available-balance');
+            if (balEl) balEl.textContent = balText;
+            if (modalBalEl) modalBalEl.textContent = balText;
+            return balance;
+        }
+
+        async function fetchUserWithdrawalHistory() {
+            const user = getLoggedInUser();
+            const listEl = document.getElementById('wd-history-list');
+            if (!listEl || !user || !user.email) return;
+
+            const rows = await supabaseUserRest(
+                `withdrawals?select=*&user_email=ilike.${encodeURIComponent(user.email)}&order=id.desc`,
+                { method: 'GET' }
+            );
+
+            if (!Array.isArray(rows) || rows.length === 0) {
+                listEl.innerHTML = '<p style="margin:0; color:#64748b; font-size:0.78rem;">Belum ada riwayat pengajuan penarikan dana.</p>';
+                return;
+            }
+
+            listEl.innerHTML = rows.slice(0, 5).map(item => {
+                const nominal = Number(item.amount || 0).toLocaleString('id-ID');
+                const tgl = item.created_at ? new Date(item.created_at).toLocaleDateString('id-ID') : '-';
+                return `
+                    <div class="wd-history-item">
+                        <div>
+                            <strong style="color:#0f172a;">Rp ${nominal}</strong>
+                            <div style="color:#64748b; font-size:0.73rem;">${item.bank_or_ewallet || '-'} • ${item.account_number || '-'} (${tgl})</div>
+                        </div>
+                        <span class="plain-status-text" style="font-size:0.75rem;">${item.status || 'Menunggu Transfer'}</span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        async function openWithdrawModal() {
+            const user = getLoggedInUser();
+            const modal = document.getElementById('modal-withdraw-litera');
+            if (modal) modal.style.display = 'flex';
+
+            const currentBal = await syncUserBalanceFromSupabase();
+            const holderInput = document.getElementById('wd-holder');
+            if (holderInput && !holderInput.value && user) {
+                holderInput.value = user.nama || user.name || '';
+            }
+            const formattedInput = document.getElementById('wd-amount-formatted');
+            const hiddenInput = document.getElementById('wd-amount');
+            if (hiddenInput) hiddenInput.value = String(currentBal);
+            if (formattedInput) formattedInput.value = formatRupiahDigits(currentBal);
+            updateWithdrawSummary(currentBal);
+
+            fetchUserWithdrawalHistory();
+        }
+
+        function closeWithdrawModal() {
+            const modal = document.getElementById('modal-withdraw-litera');
+            if (modal) modal.style.display = 'none';
+        }
+
+        async function handleWithdrawSubmit(event) {
+            event.preventDefault();
+            if (isSubmittingWithdraw) return;
+
+            const user = getLoggedInUser();
+            if (!user || !user.email) return;
+
+            const submitBtn = document.getElementById('wd-submit-btn');
+            isSubmittingWithdraw = true;
+            if (submitBtn) submitBtn.disabled = true;
+
+            try {
+                const currentBalance = await syncUserBalanceFromSupabase();
+                const amount = Number(document.getElementById('wd-amount').value) || 0;
+                const bank_or_ewallet = document.getElementById('wd-method').value;
+                const account_number = document.getElementById('wd-account').value.trim();
+                const account_holder = document.getElementById('wd-holder').value.trim();
+
+                if (amount <= 0) {
+                    alert('Silakan masukkan nominal penarikan yang valid.');
+                    return;
+                }
+
+                if (amount > currentBalance) {
+                    alert(`Nominal melebihi saldo yang tersedia. Saldo Dompet Litera Anda saat ini: Rp ${currentBalance.toLocaleString('id-ID')}.`);
+                    return;
+                }
+
+                const created = await supabaseUserRest('withdrawals', {
+                    method: 'POST',
+                    body: {
+                        user_email: user.email,
+                        user_name: user.nama || user.name || 'Pengguna Litera',
+                        amount,
+                        bank_or_ewallet,
+                        account_number,
+                        account_holder,
+                        status: 'Menunggu Transfer'
+                    }
+                });
+
+                if (!created) {
+                    alert('Pengajuan penarikan gagal disimpan ke database. Pastikan tabel withdrawals di Supabase sudah tersedia.');
+                    return;
+                }
+
+                const nextBalance = currentBalance - amount;
+                await supabaseUserRest('users', {
+                    method: 'PATCH',
+                    matchColumn: 'email',
+                    matchValue: user.email,
+                    body: { balance: nextBalance }
+                });
+
+                user.balance = nextBalance;
+                writePinnedTabUser(user);
+                const balText = `Rp ${nextBalance.toLocaleString('id-ID')}`;
+                const balEl = document.getElementById('stat-user-balance');
+                const modalBalEl = document.getElementById('wd-available-balance');
+                if (balEl) balEl.textContent = balText;
+                if (modalBalEl) modalBalEl.textContent = balText;
+
+                if (userBroadcastChannel) {
+                    try {
+                        userBroadcastChannel.postMessage({
+                            type: 'withdrawal-created',
+                            user_email: user.email,
+                            amount,
+                            balance: nextBalance,
+                            ts: Date.now()
+                        });
+                    } catch (_) {}
+                }
+
+                await fetchUserWithdrawalHistory();
+                closeWithdrawModal();
+                alert(`Pengajuan penarikan sebesar Rp ${amount.toLocaleString('id-ID')} ke ${bank_or_ewallet} (${account_number}) a.n. ${account_holder} berhasil tercatat dan sedang menunggu proses transfer.`);
+            } finally {
+                isSubmittingWithdraw = false;
+                if (submitBtn) submitBtn.disabled = false;
+            }
+        }
+
+        function isConsignmentItem(record) {
+            if (!record) return false;
+            if (typeof record === 'string') {
+                return /^\[TITIP\s*JUAL\]/i.test(record.trim()) || /\btitip\s*jual\b/i.test(record);
+            }
+            if (typeof record !== 'object') return false;
+            if (record.is_consignment === true) return true;
+            const kind = String(record.type || record.jenis || record.submission_type || record.mode || record.order_type || '').toLowerCase();
+            if (kind.includes('titip') || kind.includes('consignment')) return true;
+            const blob = [
+                record.book_title,
+                record.title,
+                record.items,
+                record.items_summary,
+                record.description,
+                record.note,
+                record.catatan
+            ].filter(Boolean).join(' ');
+            return /^\[TITIP\s*JUAL\]/i.test(blob.trim()) || /\btitip\s*jual\b/i.test(blob);
+        }
+
+        function sanitizeLocalOrdersFromConsignment() {
+            ['litera_orders', 'litera_user_orders', 'user_orders'].forEach(key => {
+                try {
+                    const list = JSON.parse(localStorage.getItem(key) || '[]');
+                    if (Array.isArray(list)) {
+                        const filtered = list.filter(o => o && typeof o === 'object' && !isConsignmentItem(o));
+                        localStorage.setItem(key, JSON.stringify(filtered));
+                    }
+                } catch (_) {}
+            });
+        }
+
+        function normalizeOrderStatusLabel(rawStatus) {
+            const s = String(rawStatus || '').trim().toLowerCase();
+            if (s.includes('selesai')) return 'Pesanan Selesai';
+            if (s.includes('kirim') || s.includes('pengiriman') || s.includes('dikirim')) return 'Dalam Pengiriman';
+            if (s.includes('kemas') || s.includes('packing') || s.includes('proses')) return 'Sedang Dikemas';
+            if (!s) return 'Pesanan Dibayar';
+            return String(rawStatus).trim();
+        }
+
+        function extractOrdersArray(payload) {
+            if (Array.isArray(payload)) return payload;
+            if (!payload || typeof payload !== 'object') return [];
+            for (const key of ['orders', 'data', 'rows', 'items', 'results']) {
+                if (Array.isArray(payload[key])) return payload[key];
+            }
+            return [];
+        }
+
+        async function fetchAllOrdersFromDbOrBackend() {
+            const sbRows = await supabaseUserRest('orders', { method: 'GET', orderBy: 'id.asc' });
+            if (Array.isArray(sbRows) && sbRows.length > 0) {
+                return sbRows.filter(o => o && typeof o === 'object' && !isConsignmentItem(o));
+            }
+
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), 5000);
+            try {
+                const res = await fetch(`${API_BASE_URL}/api/orders`, {
+                    cache: 'no-store',
+                    signal: controller.signal
+                });
+                if (res.ok) {
+                    const json = await res.json().catch(() => null);
+                    return extractOrdersArray(json).filter(o => o && typeof o === 'object' && !isConsignmentItem(o));
+                }
+            } catch (_) {
+            } finally {
+                clearTimeout(timer);
+            }
+
+            return [];
+        }
+
+        function getLocalSavedOrders() {
+            sanitizeLocalOrdersFromConsignment();
+            const merged = [];
+            const seen = new Set();
+            ['litera_orders', 'litera_user_orders', 'user_orders'].forEach(key => {
+                try {
+                    const list = JSON.parse(localStorage.getItem(key) || '[]');
+                    if (!Array.isArray(list)) return;
+                    list.forEach(item => {
+                        if (!item || typeof item !== 'object' || isConsignmentItem(item)) return;
+                        const uniqueKey = String(item.no_pesanan || item.invoice || item.id || item.order_id || JSON.stringify(item));
+                        if (!seen.has(uniqueKey)) {
+                            seen.add(uniqueKey);
+                            merged.push(item);
+                        }
+                    });
+                } catch (_) {}
+            });
+            return merged;
+        }
+
+        function matchOrderToUser(order, user) {
+            if (!user) return true;
+            const uEmail = String(user.email || '').trim().toLowerCase();
+            const uName = String(user.nama || user.name || '').trim().toLowerCase();
+            const uId = user.id !== undefined && user.id !== null ? String(user.id).trim() : '';
+
+            const oEmail = String(order.email || order.user_email || '').trim().toLowerCase();
+            const oName = String(order.customer_name || order.buyer_name || order.user_name || order.nama_pembeli || '').trim().toLowerCase();
+            const oId = order.user_id !== undefined && order.user_id !== null ? String(order.user_id).trim() : '';
+
+            if (uEmail && oEmail && uEmail === oEmail) return true;
+            if (uId && oId && uId === oId) return true;
+            return Boolean(uName && oName && uName === oName);
+        }
+
+        function buildUserNotifications() {
+            const list = [];
+            latestOrdersForUser.forEach((order, idx) => {
+                const inv = order.no_pesanan || order.invoice || order.order_number || ('#' + (order.id || order.order_id || (idx + 1)));
+                const st = normalizeOrderStatusLabel(order.status || order.shipping_status || order.pengiriman);
+                const resi = order.no_resi || order.tracking_number || order.awb || order.resi || '-';
+                list.push({
+                    id: `order-${inv}-${st}-${resi}`,
+                    title: `Pesanan ${inv}: ${st}`,
+                    detail: `${order.book_title || order.items || 'Buku Litera'} • Resi: ${resi}`,
+                    targetSection: 'orders-section'
+                });
+            });
+
+            latestConsignmentsForUser.forEach((item, idx) => {
+                const parsed = parseConsignmentFields(item, idx);
+                const qc = normalizeUserQcStatus(item.status || item.qc_status || item.examination_status);
+                list.push({
+                    id: `qc-${item.id || parsed.title}-${qc.label}`,
+                    title: `Titip Jual: ${qc.label}`,
+                    detail: `${parsed.title} • Biaya Tayang: Rp ${parsed.listingFee.toLocaleString('id-ID')} • Harga Jual: Rp ${parsed.sellingPrice.toLocaleString('id-ID')}`,
+                    targetSection: 'titip-section'
+                });
+            });
+
+            return list;
+        }
+
+        function renderUserNotifications() {
+            const listEl = document.getElementById('user-notif-list');
+            const dotEl = document.getElementById('user-notif-dot');
+            if (!listEl) return;
+
+            const notifs = buildUserNotifications();
+            const unreadCount = notifs.filter(n => !readNotificationIds.has(n.id)).length;
+            if (dotEl) {
+                dotEl.style.display = unreadCount > 0 ? 'block' : 'none';
+            }
+
+            if (notifs.length === 0) {
+                listEl.innerHTML = '<p style="margin:0; padding:0.85rem; text-align:center; color:#64748b; font-size:0.82rem;">Belum ada notifikasi dari database.</p>';
+                return;
+            }
+
+            listEl.innerHTML = notifs.map(n => {
+                const isRead = readNotificationIds.has(n.id);
+                return `
+                    <div onclick="handleNotificationItemClick('${n.id}', '${n.targetSection}')" style="padding:0.65rem 0.75rem; border-radius:8px; margin-bottom:0.3rem; cursor:pointer; background:${isRead ? '#ffffff' : '#f8fafc'}; border:1px solid #e2e8f0;">
+                        <div style="font-size:0.82rem; font-weight:${isRead ? '500' : '700'}; color:#0f172a;">${n.title}</div>
+                        <div style="font-size:0.76rem; color:#475569; margin-top:0.15rem;">${n.detail}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function handleNotificationItemClick(notifId, sectionId) {
+            readNotificationIds.add(notifId);
+            renderUserNotifications();
+            if (sectionId) showSection(sectionId);
+            const dd = document.getElementById('user-notif-dropdown');
+            if (dd) dd.style.display = 'none';
+        }
+
+        function markAllUserNotifsRead() {
+            buildUserNotifications().forEach(n => readNotificationIds.add(n.id));
+            renderUserNotifications();
+        }
+
+        function toggleUserNotifDropdown(event) {
+            if (event) event.stopPropagation();
+            const dd = document.getElementById('user-notif-dropdown');
+            if (!dd) return;
+            renderUserNotifications();
+            dd.style.display = dd.style.display === 'block' ? 'none' : 'block';
+        }
+
+        document.addEventListener('click', (event) => {
+            const dd = document.getElementById('user-notif-dropdown');
+            const bell = document.getElementById('user-notif-bell-btn');
+            if (dd && dd.style.display === 'block' && !dd.contains(event.target) && (!bell || !bell.contains(event.target))) {
+                dd.style.display = 'none';
+            }
+        });
+
+        async function fetchUserOrdersAndTracking(user) {
+            if (isSyncingOrders) return;
+            isSyncingOrders = true;
+            try {
+                const activeUser = user || getLoggedInUser();
+                const ordersTbody = document.getElementById('user-orders-table-body');
+                const trackingContainer = document.getElementById('active-tracking-container');
+                const trackingBadge = document.getElementById('tracking-badge-status');
+
+                sanitizeLocalOrdersFromConsignment();
+                let allDbOrders = await fetchAllOrdersFromDbOrBackend();
+                const localOrders = getLocalSavedOrders();
+
+                const orderByCode = new Map();
+                [...localOrders, ...allDbOrders].forEach((ord, i) => {
+                    if (!ord || typeof ord !== 'object' || isConsignmentItem(ord)) return;
+                    const code = String(ord.no_pesanan || ord.invoice || ord.order_number || ord.id || ord.order_id || `ord-${i + 1}`).trim();
+                    if (!orderByCode.has(code)) {
+                        orderByCode.set(code, ord);
+                    } else {
+                        const prev = orderByCode.get(code);
+                        const prevT = Date.parse(prev.updated_at || '') || 0;
+                        const currT = Date.parse(ord.updated_at || '') || 0;
+                        orderByCode.set(code, currT >= prevT ? { ...prev, ...ord } : { ...ord, ...prev });
+                    }
+                });
+                const combinedOrders = Array.from(orderByCode.values());
+
+                if (combinedOrders.length > 0) {
+                    try {
+                        localStorage.setItem('litera_orders', JSON.stringify(combinedOrders));
+                        localStorage.setItem('litera_user_orders', JSON.stringify(combinedOrders));
+                    } catch (_) {}
+                }
+
+                let userOrders = combinedOrders.filter(o => matchOrderToUser(o, activeUser));
+
+                latestOrdersForUser = userOrders;
+                document.getElementById('stat-user-orders').textContent = `${userOrders.length} Buku`;
+
+                if (userOrders.length > 0) {
+                    ordersTbody.innerHTML = userOrders.map((order, idx) => {
+                        const noInvoice = order.no_pesanan || order.invoice || order.order_number || ('#' + (order.id || order.order_id || (idx + 1)));
+                        const bookLabel = order.book_title || order.items || order.items_summary || order.judul_buku || '-';
+                        const resiLabel = order.no_resi || order.tracking_number || order.awb || order.resi || '';
+                        const statusText = normalizeOrderStatusLabel(order.status || order.shipping_status || order.pengiriman);
+                        const totalVal = Number(String(order.total ?? order.total_price ?? order.total_bayar ?? 0).replace(/[^0-9.-]/g, '')) || 0;
+
+                        return `
+                            <tr>
+                                <td><strong>${noInvoice}</strong>${resiLabel ? `<br><small style="color:#64748b;">Resi: ${resiLabel}</small>` : ''}</td>
+                                <td>${bookLabel}</td>
+                                <td>${order.created_at ? (isNaN(Date.parse(order.created_at)) ? order.created_at : new Date(order.created_at).toLocaleDateString('id-ID')) : '-'}</td>
+                                <td class="price">Rp ${totalVal.toLocaleString('id-ID')}</td>
+                                <td><span class="status-badge plain-status-text">${statusText}</span></td>
+                            </tr>
+                        `;
+                    }).join('');
+
+                    const activeOrder = userOrders.find(o => {
+                        const st = normalizeOrderStatusLabel(o.status || o.shipping_status || o.pengiriman).toLowerCase();
+                        return !st.includes('selesai');
+                    }) || userOrders[0];
+
+                    const statusDisplay = normalizeOrderStatusLabel(activeOrder.status || activeOrder.shipping_status || activeOrder.pengiriman);
+                    const statusStr = statusDisplay.toLowerCase();
+                    const isPaid = true;
+                    const isPacked = ['kemas', 'packing', 'diproses', 'dikirim', 'pengiriman', 'selesai', 'pembayaran terverifikasi', 'cod - diproses'].some(k => statusStr.includes(k));
+                    const isShipped = ['dikirim', 'pengiriman', 'selesai'].some(k => statusStr.includes(k));
+                    const isDone = statusStr.includes('selesai');
+
+                    const activeInvoice = activeOrder.no_pesanan || activeOrder.invoice || activeOrder.order_number || ('#' + (activeOrder.id || activeOrder.order_id || '-'));
+                    const activeResi = activeOrder.no_resi || activeOrder.tracking_number || activeOrder.awb || activeOrder.resi || 'Menunggu input resi';
+                    const activeBook = activeOrder.book_title || activeOrder.items || activeOrder.items_summary || activeOrder.judul_buku || '-';
+
+                    trackingBadge.textContent = statusDisplay;
+                    trackingContainer.innerHTML = `
+                        <div class="tracking-info">
+                            <p class="invoice-num">No. Invoice: <strong>${activeInvoice}</strong></p>
+                            <p class="courier-name">Resi Pengiriman: <strong>${activeResi}</strong></p>
+                            <p class="book-title">Buku: <i>${activeBook}</i></p>
+                        </div>
+                        <div class="tracking-status">
+                            <div class="status-step ${isPaid ? 'active' : ''}">
+                                <div class="step-icon"><i class="fa-solid fa-check"></i></div>
+                                <span>Dibayar</span>
+                            </div>
+                            <div class="status-line ${isPacked ? 'active' : ''}"></div>
+                            <div class="status-step ${isPacked ? 'active' : ''}">
+                                <div class="step-icon"><i class="fa-solid fa-box-open"></i></div>
+                                <span>Dipacking</span>
+                            </div>
+                            <div class="status-line ${isShipped ? 'active' : ''}"></div>
+                            <div class="status-step ${isShipped ? 'active' : ''}">
+                                <div class="step-icon"><i class="fa-solid fa-truck"></i></div>
+                                <span>Dikirim</span>
+                            </div>
+                            <div class="status-line ${isDone ? 'active' : ''}"></div>
+                            <div class="status-step ${isDone ? 'active' : ''}">
+                                <div class="step-icon"><i class="fa-solid fa-house-chimney"></i></div>
+                                <span>Selesai</span>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    ordersTbody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding: 1.25rem; color:#666;">Belum ada riwayat pesanan.</td></tr>';
+                    trackingBadge.textContent = 'Tidak Ada';
+                    trackingContainer.innerHTML = '<p style="color:#666; padding: 0.75rem 0;">Belum ada pengiriman aktif saat ini.</p>';
+                }
+
+                renderUserNotifications();
+            } finally {
+                isSyncingOrders = false;
+            }
+        }
+
+        function parseConsignmentFields(item, idx = 0) {
+            const rawCombined = String(item.book_title || item.title || '').replace(/^\[TITIP\s*JUAL\]\s*/i, '').trim();
+            const segments = rawCombined.split('|').map(s => s.trim()).filter(Boolean);
+
+            let pureTitle = segments[0] || rawCombined || '-';
+            let parsedCategory = String(item.category || item.kategori || '').trim();
+            let parsedSellingPrice = Number(
+                String(
+                    item.selling_price ??
+                    item.harga_jual ??
+                    item.recommended_price ??
+                    item.price ??
+                    item.harga ??
+                    0
+                ).replace(/[^0-9]/g, '')
+            ) || 0;
+
+            segments.slice(1).forEach(seg => {
+                const lower = seg.toLowerCase();
+                if (!parsedCategory && (lower.startsWith('kategori:') || lower.startsWith('category:'))) {
+                    parsedCategory = seg.split(':').slice(1).join(':').trim();
+                } else if (parsedSellingPrice === 0 && (lower.startsWith('harga jual') || lower.startsWith('harga') || lower.includes('rp'))) {
+                    const num = Number(seg.replace(/[^0-9]/g, ''));
+                    if (num > 0) parsedSellingPrice = num;
+                }
+            });
+
+            pureTitle = pureTitle
+                .replace(/\s*\(grade\s+[a-z0-9+ -]+\)\s*$/i, '')
+                .replace(/\s*-\s*grade\s+[a-z0-9+ -]+$/i, '')
+                .trim() || '-';
+
+            if (!parsedCategory) parsedCategory = 'Umum';
+
+            return {
+                id: item.id ?? `tj-${idx + 1}`,
+                title: pureTitle,
+                category: parsedCategory,
+                listingFee: CATALOG_LISTING_FEE,
+                sellingPrice: parsedSellingPrice,
+                fee: CATALOG_LISTING_FEE
+            };
+        }
+
+        async function syncConsignmentSellingPriceToAdminDb(item, sellingPrice) {
+            const safePrice = Math.max(0, Math.floor(Number(sellingPrice) || 0));
+            if (safePrice <= 0) return;
+
+            const payload = {
+                recommended_price: safePrice,
+                selling_price: safePrice,
+                harga_jual: safePrice
+            };
+
+            if (item && item.id !== undefined && item.id !== null && /^\d+$/.test(String(item.id).trim())) {
+                await supabaseUserRest('qc_books', {
+                    method: 'PATCH',
+                    matchColumn: 'id',
+                    matchValue: Number(item.id),
+                    body: payload
+                });
+            }
+        }
+
+        function normalizeUserQcStatus(rawStatus) {
+            const st = String(rawStatus || '').trim().toLowerCase();
+            if (['approved', 'setuju', 'disetujui', 'disetujui tayang', 'di-acc', 'acc', 'lolos', 'diterima', 'siap'].includes(st)) {
+                return { key: 'approved', label: 'setuju', badge: 'plain-status-text' };
+            }
+            if (['rejected', 'tolak', 'ditolak', 'tidak disetujui', 'tidak acc', 'gagal'].includes(st)) {
+                return { key: 'rejected', label: 'tolak', badge: 'plain-status-text' };
+            }
+            return { key: 'pending', label: 'Dalam Pemeriksaan', badge: 'plain-status-text' };
+        }
+
+        function getConsignmentDedupKey(item) {
+            const parsed = parseConsignmentFields(item);
+            const baseTitle = parsed.title.toLowerCase();
+            const submitter = String(item.submitter_name || item.user_name || item.customer_name || '').trim().toLowerCase();
+            return `${baseTitle}__${submitter}`;
+        }
+
+        function deduplicateConsignmentList(items = []) {
+            const map = new Map();
+            const duplicateIds = [];
+
+            (Array.isArray(items) ? items : []).forEach((item, idx) => {
+                if (!item || typeof item !== 'object') return;
+                const parsed = parseConsignmentFields(item, idx);
+                if (!parsed.title || parsed.title === '-') {
+                    if (item.id !== undefined && item.id !== null) duplicateIds.push(item.id);
+                    return;
+                }
+
+                const key = getConsignmentDedupKey({ ...item, book_title: parsed.title });
+                const normalized = {
+                    ...item,
+                    id: parsed.id,
+                    book_title: parsed.title,
+                    category: parsed.category,
+                    listing_fee: CATALOG_LISTING_FEE,
+                    recommended_price: parsed.sellingPrice,
+                    selling_price: parsed.sellingPrice,
+                    updated_at: item.updated_at || item.created_at || new Date().toISOString()
+                };
+
+                if (!map.has(key)) {
+                    map.set(key, normalized);
+                } else {
+                    const prev = map.get(key);
+                    const prevTime = Date.parse(prev.updated_at || '') || 0;
+                    const currTime = Date.parse(normalized.updated_at || '') || 0;
+
+                    if (currTime >= prevTime) {
+                        if (prev.id !== undefined && prev.id !== null && String(prev.id) !== String(normalized.id)) {
+                            duplicateIds.push(prev.id);
+                        }
+                        map.set(key, {
+                            ...prev,
+                            ...normalized,
+                            recommended_price: normalized.recommended_price || prev.recommended_price,
+                            selling_price: normalized.selling_price || prev.selling_price
+                        });
+                    } else {
+                        if (normalized.id !== undefined && normalized.id !== null && String(normalized.id) !== String(prev.id)) {
+                            duplicateIds.push(normalized.id);
+                        }
+                        map.set(key, {
+                            ...normalized,
+                            ...prev,
+                            recommended_price: prev.recommended_price || normalized.recommended_price,
+                            selling_price: prev.selling_price || normalized.selling_price
+                        });
+                    }
+                }
+            });
+
+            return {
+                uniqueItems: Array.from(map.values()),
+                duplicateIds
+            };
+        }
+
+        async function deleteDuplicateConsignmentsFromSupabase(duplicateIds = []) {
+            const numericIds = Array.from(new Set(
+                (Array.isArray(duplicateIds) ? duplicateIds : [])
+                    .filter(id => id !== null && id !== undefined && /^\d+$/.test(String(id).trim()))
+            ));
+            for (const id of numericIds) {
+                await supabaseUserRest('qc_books', {
+                    method: 'DELETE',
+                    matchColumn: 'id',
+                    matchValue: Number(id)
+                });
+            }
+        }
+
+        function saveCleanConsignmentsToLocal(items) {
+            const arr = Array.isArray(items) ? items : [];
+            ['litera_qc_items', 'litera_titip_jual', 'litera_user_consignments', 'litera_consignments'].forEach(key => {
+                try {
+                    localStorage.setItem(key, JSON.stringify(arr));
+                } catch (_) {}
+            });
+        }
+
+        function getLocalSavedConsignments() {
+            const merged = [];
+            ['litera_qc_items', 'litera_titip_jual', 'litera_user_consignments', 'litera_consignments'].forEach(key => {
+                try {
+                    const list = JSON.parse(localStorage.getItem(key) || '[]');
+                    if (Array.isArray(list)) merged.push(...list);
+                } catch (_) {}
+            });
+            return deduplicateConsignmentList(merged).uniqueItems;
+        }
+
+        async function fetchUserConsignments(user) {
+            if (isSyncingConsignments) return;
+            isSyncingConsignments = true;
+            try {
+                const activeUser = user || getLoggedInUser();
+                sanitizeLocalOrdersFromConsignment();
+                const titipTbody = document.getElementById('user-titip-table-body');
+                let sbItems = null;
+
+                const sbRows = await supabaseUserRest('qc_books', { method: 'GET', orderBy: 'id.asc' });
+                if (Array.isArray(sbRows)) {
+                    sbItems = sbRows;
+                }
+
+                if (!Array.isArray(sbItems)) {
+                    try {
+                        const res = await fetch(`${API_BASE_URL}/api/qc`, { cache: 'no-store' });
+                        if (res.ok) {
+                            const data = await res.json().catch(() => null);
+                            sbItems = Array.isArray(data)
+                                ? data
+                                : (data && (data.items || data.qc || data.qc_books || data.data)) || [];
+                        }
+                    } catch (_) {}
+                }
+
+                const localQc = getLocalSavedConsignments();
+                const sourceList = Array.isArray(sbItems) && sbItems.length > 0 ? sbItems : localQc;
+                const { uniqueItems, duplicateIds } = deduplicateConsignmentList(sourceList);
+
+                if (duplicateIds.length > 0) {
+                    await deleteDuplicateConsignmentsFromSupabase(duplicateIds);
+                }
+
+                saveCleanConsignmentsToLocal(uniqueItems);
+
+                let userItems = uniqueItems.filter(item =>
+                    (activeUser && activeUser.email && item.email && String(item.email).toLowerCase() === String(activeUser.email).toLowerCase()) ||
+                    (activeUser && activeUser.id && item.user_id && String(item.user_id) === String(activeUser.id)) ||
+                    (activeUser && activeUser.nama && (
+                        (item.submitter_name && String(item.submitter_name).toLowerCase() === String(activeUser.nama).toLowerCase()) ||
+                        (item.user_name && String(item.user_name).toLowerCase() === String(activeUser.nama).toLowerCase())
+                    ))
+                );
+
+                latestConsignmentsForUser = userItems;
+                document.getElementById('stat-user-consignments').textContent = `${userItems.length} Unit`;
+
+                if (userItems.length > 0) {
+                    titipTbody.innerHTML = userItems.map((item, idx) => {
+                        const parsed = parseConsignmentFields(item, idx);
+                        const stInfo = normalizeUserQcStatus(item.status || item.qc_status || item.examination_status);
+                        syncConsignmentSellingPriceToAdminDb(item, parsed.sellingPrice);
+                        return `
+                            <tr>
+                                <td>${parsed.title}</td>
+                                <td>${parsed.category}</td>
+                                <td class="price">Rp ${parsed.listingFee.toLocaleString('id-ID')}</td>
+                                <td><span class="status-badge ${stInfo.badge}">${stInfo.label}</span></td>
+                            </tr>
+                        `;
+                    }).join('');
+                } else {
+                    titipTbody.innerHTML = '<tr><td colspan="4" style="text-align:center; padding: 1.25rem; color:#666;">Belum ada buku yang dititipkan.</td></tr>';
+                }
+
+                renderUserNotifications();
+            } finally {
+                isSyncingConsignments = false;
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const user = applyLoggedInUserProfile();
+
+            if (!user) {
+                alert('Silakan login terlebih dahulu!');
+                window.location.href = '../login/index.html';
+                return;
+            }
+
+            try {
+                const savedSection = sessionStorage.getItem(TAB_SESSION_SECTION_KEY);
+                if (savedSection) {
+                    showSection(savedSection);
+                }
+            } catch (_) {}
+
+            sanitizeLocalOrdersFromConsignment();
+            syncUserBalanceFromSupabase();
+            fetchUserOrdersAndTracking(user);
+            fetchUserConsignments(user);
+
+            window.addEventListener('storage', (event) => {
+                if (!event || !event.key) return;
+                if (event.key === 'user') {
+                    applyLoggedInUserProfile();
+                    return;
+                }
+                const currentUser = getLoggedInUser() || user;
+                if (['litera_orders', 'litera_user_orders', 'user_orders', 'litera_order_tracking'].includes(event.key)) {
+                    fetchUserOrdersAndTracking(currentUser);
+                    syncUserBalanceFromSupabase();
+                }
+                if (['litera_qc_items', 'litera_titip_jual', 'litera_user_consignments', 'litera_consignments'].includes(event.key)) {
+                    fetchUserConsignments(currentUser);
+                }
+            });
+
+            window.addEventListener('litera:order-updated', () => {
+                fetchUserOrdersAndTracking(getLoggedInUser() || user);
+                syncUserBalanceFromSupabase();
+            });
+
+            window.addEventListener('litera:tracking-updated', () => {
+                fetchUserOrdersAndTracking(getLoggedInUser() || user);
+            });
+
+            window.addEventListener('litera:qc-updated', () => {
+                fetchUserConsignments(getLoggedInUser() || user);
+            });
+
+            if (userBroadcastChannel) {
+                userBroadcastChannel.onmessage = (event) => {
+                    if (!event || !event.data || !event.data.type) return;
+                    const currentUser = getLoggedInUser() || user;
+                    if (event.data.type === 'order-updated' || event.data.type === 'order-created') {
+                        fetchUserOrdersAndTracking(currentUser);
+                        syncUserBalanceFromSupabase();
+                    } else if (event.data.type === 'qc-updated' || event.data.type === 'titip-jual-submit') {
+                        fetchUserConsignments(currentUser);
+                    } else if (event.data.type === 'balance-updated' || event.data.type === 'withdrawal-updated') {
+                        syncUserBalanceFromSupabase();
+                    }
+                };
+            }
+        });
+    </script>
+</body>
+</html>
