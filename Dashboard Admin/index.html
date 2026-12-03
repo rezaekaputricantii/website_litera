@@ -4,14 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard Admin - LITERA</title>
-    <meta name="description" content="Pusat kendali admin LITERA Hub untuk mengelola stok buku, kurasi titip jual, pesanan pembeli, artikel literasi, promo, dan live chat pelanggan.">
-    <meta name="author" content="LITERA Digital Library & Hub">
-    <meta name="robots" content="noindex, nofollow">
-    <meta name="theme-color" content="#701D28">
-    <link rel="canonical" href="https://websitelitera.vercel.app/Dashboard%20Admin/index.html">
     <link id="admin-dynamic-favicon" rel="icon" href="../foto/logo.jpeg">
     <link rel="stylesheet" href="dashboardadmin.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="../theme.js"></script>
     <script>
         (function initLiteraEndpoints() {
             const host = String(window.location.hostname || '').toLowerCase();
@@ -254,6 +250,7 @@
                 alert(err.message || 'Gagal menghapus mitra.');
             }
         }
+
     </script>
     <style>
         .header-container {
@@ -396,142 +393,6 @@
             font-family: monospace;
         }
 
-        /* WIDGET LIVE CHAT PENGGUNA DI DASBOR ADMIN */
-        .admin-chat-fab {
-            position: fixed;
-            right: 24px;
-            bottom: 24px;
-            background: #701D28;
-            color: #ffffff;
-            border: none;
-            border-radius: 999px;
-            padding: 0.8rem 1.2rem;
-            font-weight: 700;
-            font-size: 0.85rem;
-            box-shadow: 0 12px 28px rgba(112, 29, 40, 0.35);
-            cursor: pointer;
-            z-index: 9998;
-            display: flex;
-            align-items: center;
-            gap: 0.55rem;
-        }
-        .admin-chat-badge {
-            background: #ef4444;
-            color: #ffffff;
-            font-size: 0.72rem;
-            font-weight: 800;
-            padding: 2px 7px;
-            border-radius: 999px;
-            display: none;
-        }
-        .admin-chat-drawer {
-            position: fixed;
-            right: 24px;
-            bottom: 84px;
-            width: 680px;
-            max-width: calc(100vw - 32px);
-            height: 480px;
-            max-height: calc(100vh - 110px);
-            background: #ffffff;
-            border: 1px solid #cbd5e1;
-            border-radius: 16px;
-            box-shadow: 0 22px 50px rgba(15, 23, 42, 0.25);
-            display: none;
-            flex-direction: column;
-            overflow: hidden;
-            z-index: 9999;
-        }
-        .admin-chat-drawer.is-open {
-            display: flex;
-        }
-        .admin-chat-topbar {
-            background: #701D28;
-            color: #ffffff;
-            padding: 0.85rem 1.1rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-weight: 700;
-        }
-        .admin-chat-body {
-            flex: 1;
-            display: grid;
-            grid-template-columns: 230px 1fr;
-            min-height: 0;
-        }
-        .admin-chat-sessions {
-            border-right: 1px solid #e2e8f0;
-            overflow-y: auto;
-            background: #f8fafc;
-        }
-        .admin-session-item {
-            padding: 0.75rem 0.85rem;
-            border-bottom: 1px solid #e2e8f0;
-            cursor: pointer;
-            transition: background 0.15s;
-        }
-        .admin-session-item:hover,
-        .admin-session-item.active {
-            background: #fef2f2;
-        }
-        .admin-chat-thread-wrap {
-            display: flex;
-            flex-direction: column;
-            min-height: 0;
-            background: #ffffff;
-        }
-        .admin-chat-thread {
-            flex: 1;
-            padding: 0.9rem;
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 0.6rem;
-            background: #f1f5f9;
-        }
-        .admin-msg-bubble {
-            max-width: 78%;
-            padding: 0.55rem 0.8rem;
-            border-radius: 12px;
-            font-size: 0.82rem;
-            line-height: 1.45;
-            white-space: pre-line;
-        }
-        .admin-msg-bubble.from-user {
-            align-self: flex-start;
-            background: #ffffff;
-            color: #1e293b;
-            border: 1px solid #e2e8f0;
-        }
-        .admin-msg-bubble.from-admin {
-            align-self: flex-end;
-            background: #701D28;
-            color: #ffffff;
-        }
-        .admin-chat-reply-form {
-            padding: 0.65rem;
-            border-top: 1px solid #e2e8f0;
-            display: flex;
-            gap: 0.5rem;
-        }
-        .admin-chat-reply-form input {
-            flex: 1;
-            border: 1px solid #cbd5e1;
-            border-radius: 8px;
-            padding: 0.5rem 0.75rem;
-            font-size: 0.82rem;
-        }
-        .admin-chat-reply-form button {
-            background: #701D28;
-            color: #ffffff;
-            border: none;
-            border-radius: 8px;
-            padding: 0.5rem 0.95rem;
-            font-weight: 700;
-            font-size: 0.8rem;
-            cursor: pointer;
-        }
-
         @media (max-width: 1024px) {
             .dashboard-container {
                 flex-direction: column;
@@ -604,14 +465,6 @@
             .hero-slide-grid-wrap {
                 grid-template-columns: 1fr !important;
             }
-            .admin-chat-body {
-                grid-template-columns: 1fr;
-            }
-            .admin-chat-sessions {
-                max-height: 120px;
-                border-right: none;
-                border-bottom: 1px solid #e2e8f0;
-            }
         }
     </style>
 </head>
@@ -637,7 +490,7 @@
                     <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.9rem 1rem; border-bottom: 1px solid #f1f5f9; background: #fafafa; border-radius: 14px 14px 0 0;">
                         <div>
                             <strong style="font-size: 0.92rem; color: #0f172a; display: block;">Notifikasi Toko Litera</strong>
-                            <small id="admin-notif-summary-sub" style="font-size: 0.75rem; color: #64748b;">Info titip jual, pesanan masuk &amp; pembeli</small>
+                            <small id="admin-notif-summary-sub" style="font-size: 0.75rem; color: #64748b;">Info titip jual, pesanan masuk & pembeli</small>
                         </div>
                         <button type="button" onclick="markAllAdminNotificationsRead()" style="background: #fff1f2; color: #7a1c24; border: 1px solid #fecdd3; border-radius: 8px; padding: 0.35rem 0.65rem; font-size: 0.75rem; font-weight: 600; cursor: pointer;">
                             Tandai Dibaca
@@ -680,11 +533,11 @@
                 </button>
                 <button type="button" onclick="showAdminSection('inventory-section')" id="menu-inventory" class="menu-item">
                     <i class="fa-solid fa-boxes-stacked"></i>
-                    <span>Kelola Stok &amp; Produk</span>
+                    <span>Kelola Stok & Produk</span>
                 </button>
                 <button type="button" onclick="showAdminSection('articles-section')" id="menu-articles" class="menu-item">
                     <i class="fa-solid fa-newspaper"></i>
-                    <span>Kelola Artikel &amp; Publikasi</span>
+                    <span>Kelola Artikel & Publikasi</span>
                 </button>
                 <button type="button" onclick="showAdminSection('partners-section')" id="menu-partners" class="menu-item">
                     <i class="fa-solid fa-handshake"></i>
@@ -696,11 +549,11 @@
                 </button>
                 <button type="button" onclick="showAdminSection('promotions-section')" id="menu-promotions" class="menu-item">
                     <i class="fa-solid fa-tags"></i>
-                    <span>Paket &amp; Promo</span>
+                    <span>Paket & Promo</span>
                 </button>
                 <button type="button" onclick="showAdminSection('qc-section')" id="menu-qc" class="menu-item">
                     <i class="fa-solid fa-clipboard-check"></i>
-                    <span>Kurasi &amp; Pemeriksaan Buku</span>
+                    <span>Kurasi & Pemeriksaan Buku</span>
                 </button>
                 <button type="button" onclick="showAdminSection('orders-admin')" id="menu-orders-admin" class="menu-item">
                     <i class="fa-solid fa-box-archive"></i>
@@ -708,7 +561,7 @@
                 </button>
                 <button type="button" onclick="showAdminSection('users-section')" id="menu-users" class="menu-item">
                     <i class="fa-solid fa-users-gear"></i>
-                    <span>Daftar Pembeli &amp; Anggota</span>
+                    <span>Daftar Pembeli & Anggota</span>
                 </button>
                 <button type="button" onclick="showAdminSection('settings-section')" id="menu-settings" class="menu-item">
                     <i class="fa-solid fa-sliders"></i>
@@ -731,7 +584,7 @@
             <div id="overview-admin" class="dashboard-section active-section">
                 <div class="section-header">
                     <div>
-                        <h1 style="font-size: 1.45rem; margin: 0 0 0.25rem;">Ringkasan Performa Toko</h1>
+                        <h2>Ringkasan Performa Toko</h2>
                         <p>Pantau stok produk, antrean titip jual (QC), pesanan pembeli, dan omzet penjualan toko.</p>
                     </div>
                 </div>
@@ -796,7 +649,7 @@
             <div id="inventory-section" class="dashboard-section">
                 <div class="section-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
                     <div>
-                        <h2>Kelola Stok &amp; Produk Katalog</h2>
+                        <h2>Kelola Stok & Produk Katalog</h2>
                         <p>Atur status ketersediaan buku <strong>READY / SOLD OUT</strong>. Buku yang di-<strong>SOLD OUT</strong> akan disembunyikan dari pajangan Katalog dan muncul kembali saat diubah ke <strong>READY</strong>.</p>
                     </div>
                     <button type="button" class="btn-commerce-primary" onclick="toggleAddBookModal(true)">
@@ -809,7 +662,7 @@
                         <table class="data-table" style="min-width: 720px;">
                             <thead>
                                 <tr>
-                                    <th>JUDUL &amp; PENULIS</th>
+                                    <th>JUDUL & PENULIS</th>
                                     <th>KATEGORI</th>
                                     <th>GRADE KONDISI</th>
                                     <th>HARGA</th>
@@ -830,7 +683,7 @@
             <div id="articles-section" class="dashboard-section">
                 <div class="section-header" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
                     <div>
-                        <h2>Kelola Artikel &amp; Publikasi Pilihan</h2>
+                        <h2>Kelola Artikel & Publikasi Pilihan</h2>
                         <p>Tambahkan, ubah, atau hapus artikel literasi yang terhubung ke database Supabase (<strong>articles</strong>) dan tampil otomatis di halaman <strong>Landing Page</strong>.</p>
                     </div>
                     <button type="button" class="btn-commerce-primary" onclick="toggleArticleModal(true)">
@@ -840,7 +693,7 @@
                 <div class="content-card">
                     <div class="table-scroll-wrap">
                         <table class="data-table" style="min-width:760px;">
-                            <thead><tr><th>Tanggal</th><th>Cover &amp; Judul Artikel</th><th>Kategori</th><th>Penulis / Sumber</th><th>Aksi</th></tr></thead>
+                            <thead><tr><th>Tanggal</th><th>Cover & Judul Artikel</th><th>Kategori</th><th>Penulis / Sumber</th><th>Aksi</th></tr></thead>
                             <tbody id="articles-table-body">
                                 <tr><td colspan="5" style="text-align:center; padding:1.5rem; color:#666;">Memuat daftar artikel dari database...</td></tr>
                             </tbody>
@@ -853,7 +706,7 @@
             <div id="partners-section" class="dashboard-section">
                 <div class="section-header" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
                     <div>
-                        <h2>Kelola Mitra &amp; Ekspedisi Resmi</h2>
+                        <h2>Kelola Mitra & Ekspedisi Resmi</h2>
                         <p>Daftar mitra pembayaran, ekspedisi, penerbit, toko buku, dan komunitas yang ditampilkan di <strong>Landing Page</strong>.</p>
                     </div>
                     <button type="button" class="btn-commerce-primary" onclick="togglePartnerModal(true)">
@@ -887,7 +740,7 @@
             <!-- KONTEN LANDING PAGE & KATALOG: PAKET / PROMO -->
             <div id="promotions-section" class="dashboard-section">
                 <div class="section-header" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem;">
-                    <div><h2>Pengaturan Paket &amp; Promo</h2><p>Kelola banner bundling dan promo yang ditampilkan di landing page serta katalog. Data menggunakan tabel <strong>promotions</strong>.</p></div>
+                    <div><h2>Pengaturan Paket & Promo</h2><p>Kelola banner bundling dan promo yang ditampilkan di landing page serta katalog. Data menggunakan tabel <strong>promotions</strong>.</p></div>
                     <button type="button" class="btn-commerce-primary" onclick="openPromotionForm()"><i class="fa-solid fa-plus"></i> Tambah Paket / Promo</button>
                 </div>
                 <div class="content-card">
@@ -926,7 +779,7 @@
             <div id="qc-section" class="dashboard-section">
                 <div class="section-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
                     <div>
-                        <h2>Kurasi &amp; Pemeriksaan Buku Titipan (QC)</h2>
+                        <h2>Kurasi & Pemeriksaan Buku Titipan (QC)</h2>
                         <p>Klik <strong>Setuju</strong> agar buku titipan beserta foto pengajuannya langsung masuk ke <strong>Kelola Stok</strong> dan tampil di <strong>Katalog Buku</strong>, atau <strong>Tolak</strong> bila belum memenuhi syarat.</p>
                     </div>
                 </div>
@@ -937,8 +790,8 @@
                             <thead>
                                 <tr>
                                     <th>Pengaju Titip Jual</th>
-                                    <th>Foto &amp; Judul Buku</th>
-                                    <th>Kondisi &amp; Kelengkapan</th>
+                                    <th>Foto & Judul Buku</th>
+                                    <th>Kondisi & Kelengkapan</th>
                                     <th>Harga Jual</th>
                                     <th>Status Pemeriksaan</th>
                                     <th>Keputusan</th>
@@ -958,8 +811,8 @@
             <div id="orders-admin" class="dashboard-section">
                 <div class="section-header">
                     <div>
-                        <h2>Kelola Pesanan Masuk &amp; Pengiriman</h2>
-                        <p>Semua pesanan terbaca otomatis beserta <strong>No. Pesanan</strong> dan <strong>No. Resi</strong> di Supabase (<strong>orders</strong>), dan setiap perubahan tahap pengiriman langsung masuk &amp; terbaca di <strong>Dashboard Pengguna</strong> serta halaman <strong>Pelacakan</strong>.</p>
+                        <h2>Kelola Pesanan Masuk & Pengiriman</h2>
+                        <p>Semua pesanan terbaca otomatis beserta <strong>No. Pesanan</strong> dan <strong>No. Resi</strong> di Supabase (<strong>orders</strong>), dan setiap perubahan tahap pengiriman langsung masuk & terbaca di <strong>Dashboard Pengguna</strong> serta halaman <strong>Pelacakan</strong>.</p>
                     </div>
                 </div>
                 <div class="content-card">
@@ -989,7 +842,7 @@
             <div id="users-section" class="dashboard-section">
                 <div class="section-header">
                     <div>
-                        <h2>Daftar Pengguna &amp; Pembeli Terdaftar</h2>
+                        <h2>Daftar Pengguna & Pembeli Terdaftar</h2>
                         <p>Data akun yang terhubung dengan layanan katalog, titip jual, dan riwayat pesanan.</p>
                     </div>
                 </div>
@@ -1018,13 +871,13 @@
             <div id="settings-section" class="dashboard-section">
                 <div class="section-header">
                     <h2>Pengaturan Konfigurasi Website</h2>
-                    <p>Kelola identitas platform, aset logo &amp; favicon, tautan media sosial, dan SMTP Email.</p>
+                    <p>Kelola identitas platform, aset logo & favicon, tautan media sosial, dan SMTP Email.</p>
                 </div>
 
                 <div class="content-card">
                     <form id="site-settings-form" onsubmit="handleWebsiteSettingsSubmit(event)">
                         <h4 style="margin-bottom: 1rem; color: #333; border-bottom: 1px solid #eee; padding-bottom: 0.5rem;">
-                            <i class="fa-solid fa-building"></i> Identitas Organisasi &amp; Kontak
+                            <i class="fa-solid fa-building"></i> Identitas Organisasi & Kontak
                         </h4>
                         <div class="form-grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-bottom: 1.5rem;">
                             <div class="input-group">
@@ -1054,7 +907,7 @@
                         </div>
 
                         <h4 style="margin-bottom: 1rem; color: #333; border-bottom: 1px solid #eee; padding-bottom: 0.5rem;">
-                            <i class="fa-solid fa-image"></i> Media &amp; Branding (Logo &amp; Favicon)
+                            <i class="fa-solid fa-image"></i> Media & Branding (Logo & Favicon)
                         </h4>
                         <div class="form-grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-bottom: 1.5rem;">
                             <div class="input-group">
@@ -1069,13 +922,13 @@
                             </div>
                             <div style="grid-column: 1 / -1;">
                                 <button type="button" id="btn-save-branding-only" class="btn-secondary-sm" onclick="saveBrandingOnly()" style="cursor: pointer; min-height: 38px; padding: 0.45rem 0.9rem; border-radius: 8px;">
-                                    <i class="fa-solid fa-image"></i> Simpan Logo &amp; Favicon Saja
+                                    <i class="fa-solid fa-image"></i> Simpan Logo & Favicon Saja
                                 </button>
                             </div>
                         </div>
 
                         <h4 style="margin-bottom: 1rem; color: #333; border-bottom: 1px solid #eee; padding-bottom: 0.5rem;">
-                            <i class="fa-solid fa-share-nodes"></i> Tautan Media Sosial &amp; Lokasi
+                            <i class="fa-solid fa-share-nodes"></i> Tautan Media Sosial & Lokasi
                         </h4>
                         <div class="form-grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-bottom: 1.5rem;">
                             <div class="input-group">
@@ -1191,36 +1044,6 @@
         </main>
     </div>
 
-    <!-- WIDGET JENDELA LIVE CHAT PENGGUNA -->
-    <button type="button" class="admin-chat-fab" onclick="toggleAdminChatDrawer()">
-        <i class="fa-solid fa-headset"></i>
-        <span>Live Chat Pengguna</span>
-        <span id="admin-chat-unread-count" class="admin-chat-badge">0</span>
-    </button>
-
-    <div id="admin-chat-drawer" class="admin-chat-drawer">
-        <div class="admin-chat-topbar">
-            <span><i class="fa-solid fa-comments"></i> Kotak Masuk Live Chat LITERA</span>
-            <button type="button" onclick="toggleAdminChatDrawer()" style="background: transparent; border: none; color: #fff; font-size: 1rem; cursor: pointer;">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-        </div>
-        <div class="admin-chat-body">
-            <div id="admin-chat-sessions" class="admin-chat-sessions">
-                <p style="padding: 1rem; font-size: 0.78rem; color: #64748b;">Memuat percakapan...</p>
-            </div>
-            <div class="admin-chat-thread-wrap">
-                <div id="admin-chat-thread" class="admin-chat-thread">
-                    <p style="margin: auto; font-size: 0.82rem; color: #64748b;">Pilih pengirim di sebelah kiri untuk membalas chat.</p>
-                </div>
-                <form class="admin-chat-reply-form" onsubmit="sendAdminChatReply(event)">
-                    <input type="text" id="admin-chat-reply-input" placeholder="Ketik balasan untuk pengguna..." autocomplete="off">
-                    <button type="submit">Kirim</button>
-                </form>
-            </div>
-        </div>
-    </div>
-
     <!-- MODAL TAMBAH BUKU KE KATALOG -->
     <div id="modal-add-book" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.65); justify-content: center; align-items: center; z-index: 1000; padding: 1rem;">
         <div style="background: #ffffff; width: 100%; max-width: 650px; max-height: 90vh; overflow-y: auto; border-radius: 14px; padding: 1.5rem; box-shadow: 0 20px 35px rgba(0,0,0,0.22); position: relative;">
@@ -1234,7 +1057,7 @@
                     <img src="https://via.placeholder.com/120x150?text=Cover" id="book-cover-preview" style="width: 100px; height: 130px; object-fit: cover; border-radius: 6px; border: 1px dashed #ccc;">
                     <div>
                         <h4 style="font-size: 0.875rem; margin: 0 0 0.25rem;">Upload Foto Sampul Buku</h4>
-                        <p style="font-size: 0.75rem; color: #666; margin-bottom: 0.5rem;">Pilih file foto buku (JPG/PNG/WEBP) agar gambar muncul di katalog &amp; dashboard.</p>
+                        <p style="font-size: 0.75rem; color: #666; margin-bottom: 0.5rem;">Pilih file foto buku (JPG/PNG/WEBP) agar gambar muncul di katalog & dashboard.</p>
                         <input type="file" id="book-file-input" accept="image/*" style="display: none;" onchange="previewBookCoverPhoto(event)">
                         <button type="button" class="btn-secondary-sm" onclick="document.getElementById('book-file-input').click();" style="cursor: pointer; min-height: 36px; padding: 0.4rem 0.8rem; border-radius: 8px;">Pilih Foto Sampul</button>
                         <div id="book-file-name-label" style="font-size: 0.72rem; color: #475569; margin-top: 0.35rem;"></div>
@@ -1253,10 +1076,10 @@
                     <div>
                         <label style="font-weight: 600; display: block;">Kategori</label>
                         <select id="prod-category" style="width: 100%; padding: 0.45rem; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; box-sizing: border-box;" required>
-                            <option value="Fiksi">Novel &amp; Fiksi</option>
-                            <option value="Filsafat">Filsafat &amp; Self-Improvement</option>
-                            <option value="Agama">Agama &amp; Studi Islam</option>
-                            <option value="Bisnis">Bisnis &amp; Manajemen</option>
+                            <option value="Fiksi">Novel & Fiksi</option>
+                            <option value="Filsafat">Filsafat & Self-Improvement</option>
+                            <option value="Agama">Agama & Studi Islam</option>
+                            <option value="Bisnis">Bisnis & Manajemen</option>
                         </select>
                     </div>
                     <div>
@@ -1361,7 +1184,6 @@
             </form>
         </div>
     </div>
-
     <!-- MODAL TAMBAH / EDIT KERJA SAMA (MITRA) -->
     <div id="modal-partner" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.65); justify-content: center; align-items: center; z-index: 1000; padding: 1rem;">
         <div style="background: #ffffff; width: 100%; max-width: 600px; max-height: 90vh; overflow-y: auto; border-radius: 14px; padding: 1.5rem; box-shadow: 0 20px 35px rgba(0,0,0,0.22); position: relative;">
@@ -1390,9 +1212,9 @@
                         <label style="font-weight: 600; display: block;">Kategori Kerja Sama *</label>
                         <select id="partner-category" required style="width: 100%; padding: 0.5rem; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; box-sizing: border-box;">
                             <option value="Pembayaran">Pembayaran</option>
-                            <option value="Ekspedisi & Kurir">Ekspedisi &amp; Kurir</option>
-                            <option value="Penerbit & Toko Buku">Penerbit &amp; Toko Buku</option>
-                            <option value="Komunitas & Kampus">Komunitas &amp; Kampus</option>
+                            <option value="Ekspedisi & Kurir">Ekspedisi & Kurir</option>
+                            <option value="Penerbit & Toko Buku">Penerbit & Toko Buku</option>
+                            <option value="Komunitas & Kampus">Komunitas & Kampus</option>
                         </select>
                     </div>
                     <div style="grid-column: 1 / -1;">
@@ -2671,8 +2493,8 @@
                 fetchOrdersFromDB();
             }
             if (sectionId === 'partners-section') {
-                targetMenuId = 'menu-partners';
-                fetchPartnersForAdmin();
+             targetMenuId = 'menu-partners';
+             fetchPartnersForAdmin();
             }
             if (sectionId === 'hero-slides-section') {
                 targetMenuId = 'menu-hero-slides';
@@ -4365,6 +4187,7 @@
                     });
                 }
 
+
                 document.getElementById('setting-logo').value = '';
                 document.getElementById('setting-favicon').value = '';
                 alert('Pengaturan Website berhasil disimpan.');
@@ -4416,168 +4239,6 @@
 
             alert(`Profil atas nama "${name}" berhasil disimpan.`);
         }
-
-        // ==========================================
-        // LIVE CHAT PENGGUNA (TERHUBUNG KE KATALOG)
-        // ==========================================
-        (function initLiteraAdminChat() {
-            let activeAdminSessionId = '';
-            let groupedSessions = {};
-
-            function escHtml(s) {
-                return String(s ?? '').replace(/[&<>"']/g, ch => ({
-                    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-                }[ch]));
-            }
-
-            window.toggleAdminChatDrawer = function() {
-                const drawer = document.getElementById('admin-chat-drawer');
-                if (!drawer) return;
-                drawer.classList.toggle('is-open');
-                if (drawer.classList.contains('is-open')) {
-                    fetchAllAdminChats();
-                }
-            };
-
-            window.selectAdminChatSession = async function(sessionId) {
-                activeAdminSessionId = sessionId;
-                renderAdminChatUI();
-                const cfg = getSupabaseConfig();
-                await fetch(`${cfg.url}/rest/v1/litera_chats?session_id=eq.${encodeURIComponent(sessionId)}&sender_role=eq.user&is_read=eq.false`, {
-                    method: 'PATCH',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'apikey': cfg.key,
-                        'Authorization': `Bearer ${cfg.key}`
-                    },
-                    body: JSON.stringify({ is_read: true })
-                }).catch(() => {});
-            };
-
-            function renderAdminChatUI() {
-                const sessionsEl = document.getElementById('admin-chat-sessions');
-                const threadEl = document.getElementById('admin-chat-thread');
-                const sessionKeys = Object.keys(groupedSessions);
-
-                if (!sessionsEl || !threadEl) return;
-
-                if (sessionKeys.length === 0) {
-                    sessionsEl.innerHTML = '<p style="padding: 1rem; font-size: 0.78rem; color: #64748b;">Belum ada pesan masuk.</p>';
-                    return;
-                }
-
-                if (!activeAdminSessionId || !groupedSessions[activeAdminSessionId]) {
-                    activeAdminSessionId = sessionKeys[0];
-                }
-
-                sessionsEl.innerHTML = sessionKeys.map(sid => {
-                    const s = groupedSessions[sid];
-                    const lastMsg = s.messages[s.messages.length - 1];
-                    const unread = s.messages.filter(m => m.sender_role === 'user' && !m.is_read).length;
-                    return `
-                        <div class="admin-session-item ${sid === activeAdminSessionId ? 'active' : ''}" onclick="selectAdminChatSession('${escHtml(sid)}')">
-                            <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.35rem;">
-                                <strong style="font-size: 0.8rem; color: #1e293b;">${escHtml(s.senderName)}</strong>
-                                ${unread > 0 ? `<span style="background:#ef4444;color:#fff;font-size:0.65rem;font-weight:800;padding:1px 6px;border-radius:999px;">${unread}</span>` : ''}
-                            </div>
-                            <div style="font-size: 0.72rem; color: #64748b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 0.2rem;">
-                                ${escHtml(lastMsg ? lastMsg.message : '')}
-                            </div>
-                        </div>
-                    `;
-                }).join('');
-
-                const activeThread = groupedSessions[activeAdminSessionId]?.messages || [];
-                threadEl.innerHTML = activeThread.map(m => {
-                    const isUser = m.sender_role === 'user';
-                    const timeStr = m.created_at ? new Date(m.created_at).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) : '';
-                    return `
-                        <div class="admin-msg-bubble ${isUser ? 'from-user' : 'from-admin'}">
-                            <div>${escHtml(m.message)}</div>
-                            <div style="font-size: 0.65rem; opacity: 0.75; margin-top: 0.2rem;">${isUser ? escHtml(m.sender_name) : 'Admin'} • ${timeStr}</div>
-                        </div>
-                    `;
-                }).join('');
-                threadEl.scrollTop = threadEl.scrollHeight;
-            }
-
-            async function fetchAllAdminChats() {
-                try {
-                    const cfg = getSupabaseConfig();
-                    const res = await fetch(`${cfg.url}/rest/v1/litera_chats?order=created_at.asc`, {
-                        headers: {
-                            'apikey': cfg.key,
-                            'Authorization': `Bearer ${cfg.key}`
-                        },
-                        cache: 'no-store'
-                    });
-                    if (!res.ok) return;
-                    const rows = await res.json();
-                    if (!Array.isArray(rows)) return;
-
-                    const map = {};
-                    let totalUnread = 0;
-
-                    rows.forEach(r => {
-                        if (!map[r.session_id]) {
-                            map[r.session_id] = {
-                                senderName: r.sender_name || 'Pengunjung Litera',
-                                messages: []
-                            };
-                        }
-                        if (r.sender_role === 'user' && r.sender_name) {
-                            map[r.session_id].senderName = r.sender_name;
-                        }
-                        if (r.sender_role === 'user' && !r.is_read) {
-                            totalUnread++;
-                        }
-                        map[r.session_id].messages.push(r);
-                    });
-
-                    groupedSessions = map;
-
-                    const badge = document.getElementById('admin-chat-unread-count');
-                    if (badge) {
-                        badge.textContent = String(totalUnread);
-                        badge.style.display = totalUnread > 0 ? 'inline-block' : 'none';
-                    }
-
-                    renderAdminChatUI();
-                } catch (_) {}
-            }
-
-            window.sendAdminChatReply = async function(e) {
-                e.preventDefault();
-                const input = document.getElementById('admin-chat-reply-input');
-                const text = input ? input.value.trim() : '';
-                if (!text || !activeAdminSessionId) return;
-
-                input.value = '';
-                const cfg = getSupabaseConfig();
-                await fetch(`${cfg.url}/rest/v1/litera_chats`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'apikey': cfg.key,
-                        'Authorization': `Bearer ${cfg.key}`,
-                        'Prefer': 'return=minimal'
-                    },
-                    body: JSON.stringify({
-                        session_id: activeAdminSessionId,
-                        sender_role: 'admin',
-                        sender_name: 'Admin LITERA',
-                        message: text,
-                        is_read: true
-                    })
-                });
-                await fetchAllAdminChats();
-            };
-
-            window.addEventListener('load', () => {
-                fetchAllAdminChats();
-                setInterval(fetchAllAdminChats, 4000);
-            });
-        })();
 
         window.onload = async function() {
             applyLoggedInAccountToAdminHeader();
