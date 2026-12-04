@@ -95,6 +95,16 @@
     </script>
 
     <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        #katalog-section,
+        #artikel,
+        #tentang-kami,
+        #mitra-kerja-sama {
+            scroll-margin-top: 84px;
+        }
+
         /* Modifikasi Tambahan Integrasi Guest & Modal */
         .auth-nav-buttons {
             display: flex;
@@ -535,9 +545,9 @@
             </div>
 
             <nav class="nav-links" aria-label="Navigasi Utama">
-                <a href="../Katalog/index.html">Katalog</a>
-                <a href="/Landing%20Pages/index.html#artikel" onclick="closeArticleFullPage('artikel')">Artikel</a>
-                <a href="/Landing%20Pages/index.html#tentang-kami" onclick="closeArticleFullPage('tentang-kami')">Tentang Kami</a>
+                <a href="#katalog-section" onclick="scrollToCatalogSection(event)">Katalog</a>
+                <a href="#artikel" onclick="closeArticleFullPage('artikel', event)">Artikel</a>
+                <a href="#tentang-kami" onclick="closeArticleFullPage('tentang-kami', event)">Tentang Kami</a>
                 <button type="button" onclick="toggleLiteraTheme()" class="litera-theme-toggle" title="Ganti Tema Gelap / Terang" aria-label="Ganti Tema Gelap atau Terang">
                     <i class="fa-solid fa-moon"></i>
                 </button>
@@ -563,7 +573,7 @@
                         <h1>Pusat Literasi &amp; <span>Titip Jual Buku</span> Mahasiswa</h1>
                         <p>Platform digital terpadu untuk mencari referensi akademik dan memutar kembali buku bekas berkualitas di wilayah Makassar, Gowa, dan Maros.</p>
                         <div class="hero-btns">
-                            <a href="../Katalog/index.html" class="btn-primary"><i class="fa-solid fa-rocket"></i> Jelajahi Katalog</a>
+                            <a href="#katalog-section" onclick="scrollToCatalogSection(event)" class="btn-primary"><i class="fa-solid fa-rocket"></i> Jelajahi Katalog</a>
                         </div>
                     </div>
                     <div class="hero-image">
@@ -589,7 +599,7 @@
                         <h2>Akses Ribuan <span>Artikel Akademik</span> Gratis</h2>
                         <p>Dapatkan referensi penulisan tesis, jurnal ilmiah, dan panduan metode riset data terkini untuk mahasiswa.</p>
                         <div class="hero-btns">
-                            <a href="/Landing%20Pages/index.html#artikel" class="btn-primary"><i class="fa-solid fa-book-open"></i> Baca Artikel</a>
+                            <a href="#artikel" onclick="closeArticleFullPage('artikel', event)" class="btn-primary"><i class="fa-solid fa-book-open"></i> Baca Artikel</a>
                         </div>
                     </div>
                     <div class="hero-image">
@@ -856,7 +866,7 @@
             <div class="footer-nav-col">
                 <h4>PRODUCT</h4>
                 <ul>
-                    <li><a href="../Katalog/index.html">Katalog Buku</a></li>
+                    <li><a href="#katalog-section" onclick="scrollToCatalogSection(event)">Katalog Buku</a></li>
                     <li><a href="../Katalog/index.html?view=sirkulasi">Sirkulasi Buku</a></li>
                     <li><a href="../Katalog/index.html?view=barter">Barter Buku</a></li>
                     <li><a href="../Katalog/index.html?view=paket">Paket Akademik</a></li>
@@ -866,7 +876,7 @@
             <div class="footer-nav-col">
                 <h4>FEATURES</h4>
                 <ul>
-                    <li><a href="/Landing%20Pages/index.html#artikel" onclick="closeArticleFullPage('artikel')">Artikel &amp; Publikasi</a></li>
+                    <li><a href="#artikel" onclick="closeArticleFullPage('artikel', event)">Artikel &amp; Publikasi</a></li>
                     <li><a href="../Katalog/index.html?focus=search">Pencarian Pintar</a></li>
                     <li><a href="../login/index.html">Manajemen Akun</a></li>
                     <li><a href="../regist/index.html">Daftar Anggota</a></li>
@@ -876,8 +886,8 @@
             <div class="footer-nav-col">
                 <h4>COMPANY</h4>
                 <ul>
-                    <li><a href="/Landing%20Pages/index.html#tentang-kami" onclick="closeArticleFullPage('tentang-kami')">Tentang Kami</a></li>
-                    <li><a href="/Landing%20Pages/index.html#mitra-kerja-sama" onclick="closeArticleFullPage('mitra-kerja-sama')">Mitra &amp; Kerja Sama</a></li>
+                    <li><a href="#tentang-kami" onclick="closeArticleFullPage('tentang-kami', event)">Tentang Kami</a></li>
+                    <li><a href="#mitra-kerja-sama" onclick="closeArticleFullPage('mitra-kerja-sama', event)">Mitra &amp; Kerja Sama</a></li>
                     <li><a id="footer-contact-link" href="mailto:admin@litera.app">Kontak Kami</a></li>
                 </ul>
             </div>
@@ -891,6 +901,24 @@
         const literaBroadcastChannel = (typeof BroadcastChannel !== 'undefined')
             ? new BroadcastChannel('litera_sync')
             : null;
+
+        function scrollToCatalogSection(event) {
+            if (event) event.preventDefault();
+            const mainContent = document.getElementById('landing-main-content');
+            const articlePage = document.getElementById('page-article-view');
+            const homePage = document.getElementById('page-home');
+            const pdpPage = document.getElementById('page-pdp');
+
+            if (articlePage) articlePage.classList.add('hidden');
+            if (mainContent) mainContent.classList.remove('hidden');
+            if (pdpPage) pdpPage.classList.add('hidden');
+            if (homePage) homePage.classList.remove('hidden');
+
+            const target = document.getElementById('katalog-section');
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
 
         function getApiBaseUrl() {
             const isLocalLiveServer =
@@ -1032,12 +1060,19 @@
                 const highlight = escapeHeroHtml(s.highlight_text || '');
                 const desc = escapeHeroHtml(s.description || '');
                 const btnText = escapeHeroHtml(s.button_text || 'Jelajahi Katalog');
-                const btnLink = String(s.button_link || '../Katalog/index.html').trim();
+                const rawLink = String(s.button_link || '#katalog-section').trim();
+                const isCatalogLink = !rawLink || rawLink === '#katalog-section' || rawLink === '#katalog' || rawLink.includes('/Katalog/index.html');
+                const isArticleLink = rawLink === '#artikel' || rawLink.endsWith('#artikel');
+                const btnLink = isCatalogLink ? '#katalog-section' : (isArticleLink ? '#artikel' : rawLink);
                 const imgSrc = escapeHeroHtml(s.img || 'https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=600&auto=format&fit=crop&q=80');
-                const isTitipJual = btnLink === '#titip-jual';
+                const isTitipJual = rawLink === '#titip-jual';
                 const btnMarkup = isTitipJual
                     ? `<a href="../login/index.html" onclick="event.preventDefault(); promptGuestLogin('Titip Jual Buku')" class="btn-primary"><i class="fa-solid fa-hand-holding-hand"></i> ${btnText}</a>`
-                    : `<a href="${escapeHeroHtml(btnLink)}" class="btn-primary"><i class="fa-solid fa-rocket"></i> ${btnText}</a>`;
+                    : isCatalogLink
+                        ? `<a href="#katalog-section" onclick="scrollToCatalogSection(event)" class="btn-primary"><i class="fa-solid fa-rocket"></i> ${btnText}</a>`
+                        : isArticleLink
+                            ? `<a href="#artikel" onclick="closeArticleFullPage('artikel', event)" class="btn-primary"><i class="fa-solid fa-book-open"></i> ${btnText}</a>`
+                            : `<a href="${escapeHeroHtml(btnLink)}" class="btn-primary"><i class="fa-solid fa-rocket"></i> ${btnText}</a>`;
                 const headingTag = idx === 0 ? 'h1' : 'h2';
 
                 return `
@@ -1424,7 +1459,8 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        function closeArticleFullPage(scrollTargetId) {
+        function closeArticleFullPage(scrollTargetId, event) {
+            if (event && scrollTargetId) event.preventDefault();
             const mainContent = document.getElementById('landing-main-content');
             const articlePage = document.getElementById('page-article-view');
             activeArticleIndex = null;
