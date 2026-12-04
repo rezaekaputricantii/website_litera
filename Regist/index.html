@@ -73,9 +73,13 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="../theme.js"></script>
     <style>
-        /* Background rak buku agar selalu muncul di lokal maupun Vercel */
-        html, body {
-            min-height: 100vh;
+        /* Pastikan background rak buku muncul di tema terang maupun tema gelap */
+        html,
+        body,
+        body:not(.dark-mode),
+        body.dark-mode {
+            min-height: 100vh !important;
+            background-color: transparent !important;
             background-image: url('../foto/background.jpeg'), url('/foto/background.jpeg') !important;
             background-size: cover !important;
             background-position: center center !important;
@@ -83,11 +87,19 @@
             background-attachment: fixed !important;
         }
 
-        .bg-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(15, 23, 42, 0.35);
-            z-index: 1;
+        body:not(.dark-mode) .bg-overlay {
+            position: fixed !important;
+            inset: 0 !important;
+            background: rgba(248, 250, 252, 0.28) !important;
+            z-index: 1 !important;
+            pointer-events: none !important;
+        }
+
+        body.dark-mode .bg-overlay {
+            position: fixed !important;
+            inset: 0 !important;
+            background: rgba(15, 23, 42, 0.42) !important;
+            z-index: 1 !important;
             pointer-events: none !important;
         }
 
