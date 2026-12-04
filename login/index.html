@@ -73,6 +73,24 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="../theme.js"></script>
     <style>
+        /* Background rak buku agar selalu muncul di lokal maupun Vercel */
+        html, body {
+            min-height: 100vh;
+            background-image: url('../foto/background.jpeg'), url('/foto/background.jpeg') !important;
+            background-size: cover !important;
+            background-position: center center !important;
+            background-repeat: no-repeat !important;
+            background-attachment: fixed !important;
+        }
+
+        .bg-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.35);
+            z-index: 1;
+            pointer-events: none !important;
+        }
+
         /* Menghilangkan ikon mata bawaan Microsoft Edge / IE agar tidak double */
         input[type="password"]::-ms-reveal,
         input[type="password"]::-ms-clear {
