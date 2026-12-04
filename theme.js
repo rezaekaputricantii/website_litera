@@ -879,7 +879,6 @@
             }
         }
 
-
         /* =========================================================
            E. MITRA & KERJA SAMA — TERINTEGRASI DENGAN THEME.JS
            Mengikuti class body.dark-mode yang dipakai sistem tema LITERA
@@ -989,7 +988,6 @@
             background: #131c31 !important;
             border-color: #334155 !important;
         }
-
     `;
     document.head.appendChild(style);
 
@@ -1030,7 +1028,43 @@
         });
     }
 
-    // 3. Fungsi Terapkan Tema
+    // 3. Sinkronisasi Background Khusus Halaman Login & Regist (Tema Terang & Gelap)
+    function syncAuthPageBackground() {
+        const path = String(window.location.pathname || '').toLowerCase();
+        const isAuthPage =
+            path.includes('/login/') ||
+            path.includes('/regist/') ||
+            Boolean(document.querySelector('.auth-container, .glass-card'));
+
+        if (!isAuthPage || !document.body) return;
+
+        const isDark = document.body.classList.contains('dark-mode');
+        const bgUrl = "url('../foto/background.jpeg'), url('/foto/background.jpeg')";
+
+        document.documentElement.style.setProperty('background-image', bgUrl, 'important');
+        document.documentElement.style.setProperty('background-size', 'cover', 'important');
+        document.documentElement.style.setProperty('background-position', 'center center', 'important');
+        document.documentElement.style.setProperty('background-repeat', 'no-repeat', 'important');
+        document.documentElement.style.setProperty('background-attachment', 'fixed', 'important');
+
+        document.body.style.setProperty('background-image', bgUrl, 'important');
+        document.body.style.setProperty('background-size', 'cover', 'important');
+        document.body.style.setProperty('background-position', 'center center', 'important');
+        document.body.style.setProperty('background-repeat', 'no-repeat', 'important');
+        document.body.style.setProperty('background-attachment', 'fixed', 'important');
+
+        const overlay = document.querySelector('.bg-overlay');
+        if (overlay) {
+            overlay.style.setProperty(
+                'background',
+                isDark ? 'rgba(15, 23, 42, 0.42)' : 'rgba(248, 250, 252, 0.25)',
+                'important'
+            );
+            overlay.style.setProperty('pointer-events', 'none', 'important');
+        }
+    }
+
+    // 4. Fungsi Terapkan Tema
     window.applyLiteraTheme = function (theme) {
         const isDark = theme === 'dark';
         document.documentElement.classList.toggle('dark-mode', isDark);
@@ -1043,6 +1077,7 @@
         });
 
         brightenAllRedElements(isDark);
+        syncAuthPageBackground();
     };
 
     window.toggleLiteraTheme = function () {
@@ -1061,7 +1096,7 @@
         }
     });
 
-    // 4. Mesin Interaksi, Panah Hero & Scroll-Linked Floating
+    // 5. Mesin Interaksi, Panah Hero & Scroll-Linked Floating
     document.addEventListener('DOMContentLoaded', () => {
         window.applyLiteraTheme(localStorage.getItem(THEME_KEY) || 'light');
         setTimeout(() => window.applyLiteraTheme(localStorage.getItem(THEME_KEY) || 'light'), 400);
