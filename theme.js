@@ -1,7 +1,7 @@
 (function () {
     const THEME_KEY = 'litera_theme';
 
-    // 1. Injeksi CSS Premium (Light Mode Editorial Luxury + Dark Mode Contrast + Full-Page Artikel + Smooth Interactions)
+    // 1. Injeksi CSS Premium (Light Mode Editorial Luxury + Dark Mode Contrast + Admin/Form/Slide Fix + Full-Page Artikel + Smooth Interactions)
     const style = document.createElement('style');
     style.id = 'litera-global-experience';
     style.textContent = `
@@ -653,6 +653,61 @@
             border-color: #334155 !important;
         }
 
+        /* =========================================================
+           C2. KONSISTENSI INPUT & TEXTAREA (ADMIN / HERO SLIDE / FORM)
+           ========================================================= */
+        body.dark-mode input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]),
+        body.dark-mode select,
+        body.dark-mode textarea,
+        body.dark-mode [contenteditable="true"] {
+            background-color: #0b1120 !important;
+            color: #f8fafc !important;
+            border-color: #334155 !important;
+        }
+
+        body.dark-mode input::placeholder,
+        body.dark-mode textarea::placeholder {
+            color: #94a3b8 !important;
+            opacity: 1;
+        }
+
+        body.dark-mode input:-webkit-autofill,
+        body.dark-mode input:-webkit-autofill:hover,
+        body.dark-mode input:-webkit-autofill:focus,
+        body.dark-mode textarea:-webkit-autofill,
+        body.dark-mode textarea:-webkit-autofill:hover,
+        body.dark-mode textarea:-webkit-autofill:focus,
+        body.dark-mode select:-webkit-autofill {
+            -webkit-text-fill-color: #f8fafc !important;
+            -webkit-box-shadow: 0 0 0 1000px #0b1120 inset !important;
+            transition: background-color 5000s ease-in-out 0s;
+        }
+
+        /* =========================================================
+           C3. KARTU HERO SLIDE & PANEL KONTEN DI DASHBOARD ADMIN
+           ========================================================= */
+        body.dark-mode .hero-slide-card,
+        body.dark-mode .hero-slide-item,
+        body.dark-mode .slide-item,
+        body.dark-mode .slide-card,
+        body.dark-mode .admin-card,
+        body.dark-mode [id*="slide"] > div[style*="background"],
+        body.dark-mode [id*="hero"] div[style*="#fff"],
+        body.dark-mode [id*="hero"] div[style*="white"],
+        body.dark-mode [class*="slide"] div[style*="#fff"],
+        body.dark-mode [class*="slide"] div[style*="white"] {
+            background-color: #131c31 !important;
+            background: #131c31 !important;
+            border-color: #26334d !important;
+            color: #f1f5f9 !important;
+        }
+
+        body.dark-mode [id*="slide"] label,
+        body.dark-mode [id*="hero"] label,
+        body.dark-mode [class*="slide"] label {
+            color: #cbd5e1 !important;
+        }
+
         body.dark-mode .data-table th {
             background-color: #0b1120 !important;
             color: #e2e8f0 !important;
@@ -1009,7 +1064,12 @@
 
         const targets = document.querySelectorAll('span, a, strong, b, i, h1, h2, h3, h4, p, div, button');
         targets.forEach(el => {
-            if (el.closest('button.btn-primary') || el.closest('.litera-theme-toggle')) return;
+            if (
+                el.closest('button.btn-primary') ||
+                el.closest('.litera-theme-toggle') ||
+                el.closest('input, textarea, select')
+            ) return;
+
             const computed = window.getComputedStyle(el).color;
             const match = computed.match(/^rgba?\((\d+),\s*(\d+),\s*(\d+)/);
             if (match) {
